@@ -206,7 +206,11 @@ class PDFCacheStore:
         if not produtos:
             return 0
         with open(caminho, "w", newline="", encoding="utf-8-sig") as f:
-            writer = csv.DictWriter(f, fieldnames=list(produtos[0].to_dict().keys()))
+            writer = csv.DictWriter(
+                f, 
+                fieldnames=list(produtos[0].to_dict().keys()),
+                delimiter=";"
+            )
             writer.writeheader()
             for p in produtos:
                 writer.writerow(p.to_dict())

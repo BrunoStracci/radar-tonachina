@@ -224,9 +224,35 @@ class CategorizadorML:
         )
     
     def _carregar_categorias(self, caminho: Path) -> List[Dict[str, Any]]:
-        """Carrega categorias de arquivo JSON"""
+        """Carrega categorias de arquivo JSON e expande subcategorias se necessario"""
         with open(caminho, 'r', encoding='utf-8') as f:
-            return json.load(f)
+            dados = json.load(f)
+        
+        # Se categorias tem subcategorias aninhadas, expande
+        if dados and isinstance(dados[0], dict) and 'subcategorias' in dados[0]:
+            categorias_expandidas = []
+            for cat in dados:
+                # Adiciona categoria principal
+                cat_principal = {
+                    'id': cat.get('id', ''),
+                    'nome': cat.get('nome', ''),
+                    'url': cat.get('url', '')
+                }
+                categorias_expandidas.append(cat_principal)
+                
+                # Adiciona subcategorias
+                if 'subcategorias' in cat and isinstance(cat['subcategorias'], list):
+                    for sub in cat['subcategorias']:
+                        if isinstance(sub, dict):
+                            categorias_expandidas.append({
+                                'id': sub.get('id', ''),
+                                'nome': sub.get('nome', ''),
+                                'url': sub.get('url', ''),
+                                'categoria_pai': cat.get('nome', '')
+                            })
+            return categorias_expandidas
+        
+        return dados
     
     def _precomputar_embeddings_categorias(self, 
                                            categorias: List[Dict], 
