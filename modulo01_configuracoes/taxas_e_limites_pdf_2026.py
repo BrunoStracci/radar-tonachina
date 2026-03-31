@@ -23,12 +23,13 @@ class RegrasPDF2026:
     # =========================================================================
     # CAMADA 2 — VISION API (Gemini 1.5 Flash)
     # =========================================================================
-    GEMINI_MODEL: str = "gemini-1.5-flash"
-    GEMINI_MAX_OUTPUT_TOKENS: int = 4096
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MAX_OUTPUT_TOKENS: int = 8192
     GEMINI_TEMPERATURA: float = 0.1          # Baixo = mais determinístico
-    PAGINA_DPI: int = 150                    # Resolução render PNG (150 = boa qualidade, baixo custo)
+    PAGINA_DPI: int = 100                    # Resolução render PNG (100 = rápido, bom custo-benefício)
     PAGINAS_POR_LOTE: int = 1                # Páginas enviadas por chamada API
-    DELAY_ENTRE_PAGINAS: float = 1.0         # segundos entre chamadas (rate limit)
+    DELAY_ENTRE_PAGINAS: float = 0.0         # sem delay (billing ativo)
+    WORKERS_PARALELOS: int = 4               # threads paralelas para Vision API
 
     # =========================================================================
     # CAMADA 3 — OCR LOCAL (EasyOCR)

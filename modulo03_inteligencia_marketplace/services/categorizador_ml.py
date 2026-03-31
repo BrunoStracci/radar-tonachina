@@ -242,27 +242,85 @@ class CategorizadorML:
         textos = []
         ids = []
         
-        for cat in categorias:
-            # Texto da categoria (nome + subcategorias)
-            texto_cat = cat['nome']
+        for i, cat in enumerate(categorias):
+            # Pula se nao for um dicionario
+            if not isinstance(cat, dict):
+                continue
+                
+            # Detecta as chaves corretas no arquivo
+            if 'categoria_final_nome' in cat:
+                # Formato Shopee: categoria_final_nome, categoria_final_id
+                texto_cat = cat['categoria_final_nome']
+                cat_id = str(cat['categoria_final_id'])
+            elif 'nome' in cat:
+                # Formato esperado original: nome, id
+                texto_cat = cat['nome']
+                cat_id = str(cat['id'])
+            else:
+                # Fallback: pega primeira chave disponivel
+                valores = list(cat.values())
+                texto_cat = str(valores[0]) if valores else ""
+                cat_id = str(valores[1]) if len(valores) > 1 else str(i)
             
-            # Adiciona subcategorias se existirem
-            if 'subcategorias' in cat and cat['subcategorias']:
-                subs = [sub.get('nome', '') for sub in cat['subcategorias'] if isinstance(sub, dict)]
-                if subs:
-                    texto_cat += " | " + " | ".join(subs[:5])  # Limita a 5 subs
+            # Adiciona hierarquia se disponivel
+            partes = [texto_cat]
+            if 'categoria' in cat and cat['categoria'] != texto_cat:
+                partes.insert(0, cat['categoria'])
+            if 'subcategoria' in cat and cat['subcategoria']:
+                partes.insert(1, cat['subcategoria'])
+            texto_cat = " | ".join(partes)
             
             textos.append(texto_cat)
-            ids.append(cat['id'])
+            ids.append(cat_id)
         
-        # Gera embeddings em batch (muito mais rápido)
-        embeddings_array = self.modelo_texto.gerar_embeddings_batch(textos)
+        # Filtra textos vazios
+        textos_validos = [(t, id_) for t, id_ in zip(textos, ids) if t and t.strip()]
+        textos = [t for t, _ in textos_validos]
+        ids = [id_ for _, id_ in textos_validos]
+        
+        if not textos:
+            print(f"AVISO: Nenhum texto valido para {marketplace}")
+            return {}
+        
+        print(f"Gerando embeddings para {len(textos)} categorias em batches de 100...")
+        
+        # Processa em batches menores para evitar timeout/memoria
+        batch_size = 100
+        embeddings_list = []
+        
+        for i in range(0, len(textos), batch_size):
+            batch_textos = textos[i:i+batch_size]
+            batch_num = (i // batch_size) + 1
+            total_batches = (len(textos) + batch_size - 1) // batch_size
+            
+            try:
+                print(f"  Batch {batch_num}/{total_batches} ({len(batch_textos)} categorias)...")
+                batch_embeddings = self.modelo_texto.gerar_embeddings_batch(batch_textos)
+                embeddings_list.append(batch_embeddings)
+            except Exception as e:
+                print(f"  ERRO no batch {batch_num}: {e}")
+                # Tenta processar individualmente
+                print(f"  Tentando processar individualmente...")
+                for j, texto in enumerate(batch_textos):
+                    try:
+                        emb = self.modelo_texto.gerar_embedding(texto)
+                        embeddings_list.append(np.array([emb]))
+                    except Exception as e2:
+                        print(f"    ERRO na categoria {i+j}: {e2}")
+                        continue
+        
+        # Concatena todos os embeddings
+        if embeddings_list:
+            embeddings_array = np.vstack(embeddings_list)
+        else:
+            print(f"ERRO: Nenhum embedding gerado para {marketplace}")
+            return {}
         
         # Mapeia ID -> embedding
         for cat_id, emb in zip(ids, embeddings_array):
             embeddings[cat_id] = emb
         
-        print(f"✓ {len(embeddings)} embeddings gerados para {marketplace}")
+        print(f"{len(embeddings)} embeddings gerados para {marketplace}")
         return embeddings
     
     def categorizar_produto(self, 
@@ -381,7 +439,20 @@ class CategorizadorML:
         similaridades = []
         
         for cat in categorias:
-            cat_id = cat['id']
+            # Pula se nao for um dicionario
+            if not isinstance(cat, dict):
+                continue
+                
+            # Detecta as chaves corretas
+            if 'categoria_final_id' in cat:
+                cat_id = str(cat['categoria_final_id'])
+                cat_nome = cat.get('categoria_final_nome', '')
+            elif 'id' in cat:
+                cat_id = str(cat['id'])
+                cat_nome = cat.get('nome', '')
+            else:
+                continue
+            
             if cat_id not in embeddings_categorias:
                 continue
             
@@ -391,12 +462,17 @@ class CategorizadorML:
                 embedding_cat
             )
             
+            # Monta lista de subcategorias se disponíveis
+            subs = []
+            if 'subcategoria' in cat and cat['subcategoria']:
+                subs.append({'nome': cat['subcategoria'], 'id': cat.get('subcategoria_id', '')})
+            
             similaridades.append({
                 'id': cat_id,
-                'nome': cat['nome'],
+                'nome': cat_nome,
                 'score': round(score, 2),
                 'url': cat.get('url', ''),
-                'subcategorias': cat.get('subcategorias', [])
+                'subcategorias': subs
             })
         
         # Ordena por score (maior primeiro)

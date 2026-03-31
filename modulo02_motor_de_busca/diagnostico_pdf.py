@@ -25,7 +25,7 @@ from modulo01_configuracoes.taxas_e_limites_pdf_2026 import regras_pdf
 
 def _barra(valor: float, largura: int = 20) -> str:
     preenchido = int(valor * largura)
-    return "[" + "█" * preenchido + "░" * (largura - preenchido) + f"] {valor:.0%}"
+    return "[" + "#" * preenchido + "-" * (largura - preenchido) + f"] {valor:.0%}"
 
 
 def diagnosticar(pdf_path: Path) -> None:
@@ -119,7 +119,7 @@ def diagnosticar(pdf_path: Path) -> None:
                     texto = (page.extract_text() or "").strip()
                     if len(texto) < 30:
                         continue
-                    print(f"\n  --- Página {i+1} ---")
+                    print(f"  --- Pagina {i+1} ---")
                     print(
                         "\n".join(
                             f"  {linha}" for linha in texto[:500].split("\n")
@@ -140,11 +140,11 @@ def diagnosticar(pdf_path: Path) -> None:
     print(f"\n  {'='*60}")
     print(f"  ESTIMATIVA")
     print(f"  {'='*60}")
-    print(f"  Páginas analisadas   : {amostras_max}/{total}")
-    print(f"  Páginas → Camada 1   : {paginas_texto} (texto direto, grátis)")
-    print(f"  Páginas → Camada 2   : {paginas_imagem} (Vision API)")
+    print(f"  Paginas analisadas   : {amostras_max}/{total}")
+    print(f"  Paginas -> Camada 1   : {paginas_texto} (texto direto, gratis)")
+    print(f"  Paginas -> Camada 2   : {paginas_imagem} (Vision API)")
     if total > amostras_max:
-        print(f"  Restantes (estimado) : {paginas_restantes} → C2 (assumindo imagem)")
+        print(f"  Restantes (estimado) : {paginas_restantes} -> C2 (assumindo imagem)")
     print(f"  Custo estimado total : ~US$ {custo_usd:.3f} / ~R$ {custo_brl:.2f}")
     print(f"  (Gemini Flash ~US$0,001/página)")
 
@@ -163,7 +163,7 @@ def diagnosticar(pdf_path: Path) -> None:
         "Pillow (PIL)": _check_import("PIL"),
     }
     for lib, ok in deps.items():
-        status = "✓ instalado" if ok else "✗ ausente"
+        status = "[OK] instalado" if ok else "[X] ausente"
         print(f"  {lib:<25} {status}")
 
     if not deps["google-generativeai"]:

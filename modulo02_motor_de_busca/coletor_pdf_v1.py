@@ -16,7 +16,8 @@ import os
 import re
 import sqlite3
 import sys
-import time
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, asdict, field
 from datetime import datetime
 from pathlib import Path
@@ -47,11 +48,19 @@ try:
 except ImportError:
     _GENAI_OK = False
 
-try:
-    import easyocr
-    _EASYOCR_OK = True
-except ImportError:
-    _EASYOCR_OK = False
+_gemini_model = None
+_gemini_lock = threading.Lock()
+
+
+def _obter_modelo_gemini(api_key: str):
+    """Inicializa e cacheia o modelo Gemini (thread-safe)."""
+    global _gemini_model
+    if _gemini_model is None:
+        with _gemini_lock:
+            if _gemini_model is None:
+                genai.configure(api_key=api_key)
+                _gemini_model = genai.GenerativeModel(regras_pdf.GEMINI_MODEL)
+    return _gemini_model
 
 
 # =============================================================================
@@ -134,7 +143,7 @@ class PDFCacheStore:
             db_path = ROOT_DIR / "dados" / "cache" / "cache_pdf.db"
         self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(str(self.db_path))
+        self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
         self._init_db()
 
@@ -354,19 +363,26 @@ def _camada1_extrator_texto(
 # CAMADA 2 — VISION API (Gemini 1.5 Flash)
 # =============================================================================
 
-_GEMINI_PROMPT = """Você é um extrator de dados de catálogos de produtos.
-Analise esta página do catálogo e retorne um array JSON com todos os produtos encontrados.
-Para cada produto, extraia:
-- titulo: nome/descrição do produto
-- codigo_fabricante: código do produto (SKU, referência, MPN)
-- ean: código EAN/GTIN de 13 dígitos (ou "" se não visível)
-- preco_unitario: preço unitário em reais (número, 0 se não visível)
-- preco_caixa: preço por caixa/embalagem (número, 0 se não visível)
-- qtd_minima: quantidade mínima de compra (inteiro, 1 se não especificado)
-- confianca: sua confiança na extração (0.0 a 1.0)
+_GEMINI_PROMPT = """Voce e um extrator de dados de catalogos de produtos.
+Analise esta pagina do catalogo e retorne um array JSON com todos os produtos encontrados.
 
-Se a página for capa, índice ou não contiver produtos, retorne [].
-Retorne APENAS o JSON, sem texto adicional."""
+Para cada produto, extraia:
+- titulo: nome/descricao do produto
+- codigo_fabricante: codigo do produto (SKU, referencia, MPN)
+- ean: codigo EAN/GTIN de 13 digitos (ou vazio se nao visivel)
+- preco_unitario: preco unitario em reais (numero, 0 se nao visivel)
+- preco_caixa: preco por caixa/embalagem (numero, 0 se nao visivel)
+- qtd_minima: quantidade minima de compra (inteiro, 1 se nao especificado)
+- confianca: sua confianca na extracao (0.0 a 1.0)
+
+Regras:
+- Retorne APENAS um array JSON valido, sem texto antes ou depois
+- Use formato: [{"titulo": "...", "codigo_fabricante": "...", ...}]
+- Se a pagina for capa, indice ou nao contiver produtos, retorne: []
+- Extraia TODOS os produtos visiveis na pagina
+
+Exemplo de resposta:
+[{"titulo": "Produto A", "codigo_fabricante": "BM-123", "ean": "", "preco_unitario": 10.5, "preco_caixa": 0, "qtd_minima": 1, "confianca": 0.9}]"""
 
 
 def _pagina_para_imagem(doc, num_pagina: int, dpi: int) -> Optional[bytes]:
@@ -392,8 +408,7 @@ def _camada2_vision_api(
 
     try:
         import PIL.Image
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel(regras_pdf.GEMINI_MODEL)
+        model = _obter_modelo_gemini(api_key)
         img = PIL.Image.open(io.BytesIO(img_bytes))
 
         response = model.generate_content(
@@ -401,11 +416,33 @@ def _camada2_vision_api(
             generation_config=genai.GenerationConfig(
                 temperature=regras_pdf.GEMINI_TEMPERATURA,
                 max_output_tokens=regras_pdf.GEMINI_MAX_OUTPUT_TOKENS,
-                response_mime_type="application/json",
             ),
         )
         raw = response.text.strip()
-        dados = json.loads(raw) if raw else []
+        # Limpa markdown code blocks se presente
+        if raw.startswith("```json"):
+            raw = raw[7:]
+        if raw.startswith("```"):
+            raw = raw[3:]
+        if raw.endswith("```"):
+            raw = raw[:-3]
+        raw = raw.strip()
+        
+        dados = []
+        try:
+            dados = json.loads(raw) if raw else []
+        except json.JSONDecodeError as e:
+            # Tenta extrair array JSON do texto
+            match = re.search(r'\[.*\]', raw, re.DOTALL)
+            if match:
+                try:
+                    dados = json.loads(match.group(0))
+                except json.JSONDecodeError:
+                    pass
+            if not dados:
+                log.warning(f"[Camada2] JSON invalido p.{num_pagina}: {str(e)[:100]}")
+                log.debug(f"[Camada2] Resposta bruta: {raw[:200]}")
+        
         if not isinstance(dados, list):
             dados = []
 
@@ -429,7 +466,7 @@ def _camada2_vision_api(
             if p.titulo or p.codigo_produto:
                 produtos.append(p)
 
-        log.info(f"[Camada2] p.{num_pagina} → {len(produtos)} produto(s)")
+        log.info(f"[Camada2] p.{num_pagina} -> {len(produtos)} produto(s)")
         return produtos
 
     except Exception as e:
@@ -448,10 +485,15 @@ def _obter_ocr_reader():
     global _ocr_reader
     if _ocr_reader is None:
         if not _EASYOCR_OK:
-            raise ImportError("easyocr não instalado. Execute: pip install easyocr")
-        _ocr_reader = easyocr.Reader(
-            list(regras_pdf.OCR_IDIOMAS), gpu=regras_pdf.OCR_GPU
-        )
+            raise ImportError("easyocr nao instalado. Execute: pip install easyocr")
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            _ocr_reader = easyocr.Reader(
+                list(regras_pdf.OCR_IDIOMAS), 
+                gpu=regras_pdf.OCR_GPU,
+                verbose=False
+            )
     return _ocr_reader
 
 
@@ -495,7 +537,7 @@ def _camada3_ocr_local(
             )
             produtos.append(p)
 
-        log.info(f"[Camada3] p.{num_pagina} → {len(produtos)} produto(s) (OCR)")
+        log.info(f"[Camada3] p.{num_pagina} -> {len(produtos)} produto(s) (OCR)")
         return produtos
 
     except Exception as e:
@@ -525,98 +567,88 @@ class CatalogoPDFColetor:
         self.pular_em_cache = pular_paginas_em_cache
 
     def processar_pdf(self, pdf_path: Path) -> List[ProdutoPDF]:
-        """Processa PDF completo e retorna todos os produtos extraídos."""
+        """Processa PDF completo usando workers paralelos."""
         pdf_path = Path(pdf_path)
         if not pdf_path.exists():
             raise FileNotFoundError(f"PDF não encontrado: {pdf_path}")
-
         if not _FITZ_OK:
             raise ImportError("pymupdf não instalado. Execute: pip install pymupdf")
 
+        # Inicializa modelo Gemini uma vez antes de paralelizar
+        if self.api_key:
+            _obter_modelo_gemini(self.api_key)
+
         doc = fitz.open(str(pdf_path))
         total_paginas = len(doc)
-        todos_produtos: List[ProdutoPDF] = []
+        doc.close()
 
-        log.info(f"[PDF] Iniciando '{pdf_path.name}' — {total_paginas} páginas")
+        log.info(f"[PDF] Iniciando '{pdf_path.name}' - {total_paginas} paginas")
 
+        # Determina páginas a processar (pula cache)
+        paginas_a_processar = []
         for num in range(total_paginas):
-            produtos_pagina = self._processar_pagina(doc, num, pdf_path)
-            todos_produtos.extend(produtos_pagina)
+            if self.pular_em_cache:
+                hash_ref = _hash_pagina(pdf_path, num, 0)
+                if self.cache.exists(hash_ref):
+                    continue
+            paginas_a_processar.append(num)
 
-            for p in produtos_pagina:
-                self.cache.upsert(p)
+        em_cache = total_paginas - len(paginas_a_processar)
+        log.info(
+            f"[PDF] {len(paginas_a_processar)} páginas para processar"
+            f" ({em_cache} em cache) - {regras_pdf.WORKERS_PARALELOS} workers"
+        )
 
-            if num % 10 == 0 and num > 0:
-                self.cache.commit()
-                log.info(f"[PDF] {num}/{total_paginas} páginas — {len(todos_produtos)} produtos")
+        todos_produtos: List[ProdutoPDF] = []
+        cache_lock = threading.Lock()
+        concluidas = 0
+
+        def _processar_num(num: int) -> List[ProdutoPDF]:
+            try:
+                thread_doc = fitz.open(str(pdf_path))
+                img = _pagina_para_imagem(thread_doc, num, regras_pdf.PAGINA_DPI)
+                thread_doc.close()
+            except Exception as e:
+                log.warning(f"[PDF] Render erro p.{num + 1}: {e}")
+                return []
+            return self._processar_pagina_img(img, num, pdf_path)
+
+        workers = min(regras_pdf.WORKERS_PARALELOS, max(1, len(paginas_a_processar)))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = {executor.submit(_processar_num, num): num for num in paginas_a_processar}
+            for future in as_completed(futures):
+                num = futures[future]
+                try:
+                    produtos = future.result()
+                except Exception as e:
+                    log.warning(f"[PDF] Thread erro p.{num + 1}: {e}")
+                    produtos = []
+
+                with cache_lock:
+                    todos_produtos.extend(produtos)
+                    for p in produtos:
+                        self.cache.upsert(p)
+                    concluidas += 1
+                    if concluidas % 10 == 0:
+                        self.cache.commit()
+                        log.info(
+                            f"[PDF] {concluidas}/{len(paginas_a_processar)} págs"
+                            f" - {len(todos_produtos)} produtos"
+                        )
 
         self.cache.commit()
-        doc.close()
-        log.info(
-            f"[PDF] Concluído: {total_paginas} páginas → {len(todos_produtos)} produtos"
-        )
+        log.info(f"[PDF] Concluido: {len(paginas_a_processar)} paginas -> {len(todos_produtos)} produtos")
         return todos_produtos
 
-    def _processar_pagina(
-        self, doc, num_pagina: int, pdf_path: Path
+    def _processar_pagina_img(
+        self, img_bytes: Optional[bytes], num_pagina: int, pdf_path: Path
     ) -> List[ProdutoPDF]:
-        """Roteia página para a camada correta."""
-        # Pula se já em cache e pular_em_cache=True
-        if self.pular_em_cache:
-            hash_ref = _hash_pagina(pdf_path, num_pagina, 0)
-            if self.cache.exists(hash_ref):
-                return []
-
-        # Render da página (pymupdf) — necessário para C2 e C3
-        img_bytes = _pagina_para_imagem(doc, num_pagina, regras_pdf.PAGINA_DPI)
-
-        # Tenta detectar cobertura de texto (Camada 1)
-        cobertura = 0.0
-        if _PDFPLUMBER_OK and img_bytes:
-            try:
-                import pdfplumber
-                with pdfplumber.open(str(doc.name)) as pdf_pl:
-                    if num_pagina < len(pdf_pl.pages):
-                        cobertura = _calcular_cobertura_texto(pdf_pl.pages[num_pagina])
-            except Exception:
-                cobertura = 0.0
-
-        log.debug(f"[PDF] p.{num_pagina + 1} cobertura={cobertura:.1%}")
-
-        # Camada 1: texto suficiente
-        if cobertura >= regras_pdf.COBERTURA_TEXTO_MINIMA and _PDFPLUMBER_OK:
-            try:
-                import pdfplumber
-                with pdfplumber.open(str(doc.name)) as pdf_pl:
-                    page = pdf_pl.pages[num_pagina]
-                    produtos = _camada1_extrator_texto(
-                        page, num_pagina + 1, pdf_path, self.perfil, self.fornecedor
-                    )
-                    if produtos:
-                        return produtos
-            except Exception as e:
-                log.warning(f"[Camada1] Erro p.{num_pagina}: {e}")
-
-        # Camada 2: Vision API
-        if img_bytes and self.api_key:
-            time.sleep(regras_pdf.DELAY_ENTRE_PAGINAS)
-            produtos = _camada2_vision_api(
-                img_bytes, num_pagina + 1, pdf_path, self.fornecedor, self.api_key
-            )
-            baixa_confianca = all(
-                p.confianca < regras_pdf.CONFIANCA_MINIMA_API for p in produtos
-            ) if produtos else True
-
-            if produtos and not baixa_confianca:
-                return produtos
-
-        # Camada 3: OCR local
-        if img_bytes:
-            return _camada3_ocr_local(
-                img_bytes, num_pagina + 1, pdf_path, self.perfil, self.fornecedor
-            )
-
-        return []
+        """Processa página já renderizada como imagem via Vision API."""
+        if not img_bytes or not self.api_key:
+            return []
+        return _camada2_vision_api(
+            img_bytes, num_pagina + 1, pdf_path, self.fornecedor, self.api_key
+        )
 
     def exportar_csv(self, caminho: Path = None, fornecedor: str = None) -> Path:
         fornecedor = fornecedor or self.fornecedor
@@ -656,4 +688,4 @@ if __name__ == "__main__":
     )
     produtos = coletor.processar_pdf(Path(args.pdf))
     csv_path = coletor.exportar_csv()
-    print(f"\n✓ {len(produtos)} produtos extraídos → {csv_path}")
+    print(f"\n[OK] {len(produtos)} produtos extraidos -> {csv_path}")
