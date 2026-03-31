@@ -707,6 +707,20 @@ class ColetorUtimix:
                     except:
                         continue
 
+            # --- 4. Descrição completa ---
+            if not produto.descricao:
+                for sel in ['#tab-description', '.woocommerce-Tabs-panel--description', 
+                            '.product-description', '[itemprop="description"]']:
+                    try:
+                        el = page.locator(sel).first
+                        if await el.count() > 0:
+                            texto = (await el.inner_text()).strip()
+                            if len(texto) > 30:
+                                produto.descricao = texto[:800]
+                                break
+                    except:
+                        continue
+
             # --- 5. Código / SKU via HTML ---
             if not produto.codigo:
                 texto_pagina = await page.inner_text("body")
@@ -848,13 +862,17 @@ class ColetorUtimix:
             "refer\u00eancia": "referencia", "referencia": "referencia", "sku": "codigo",
         }
 
+        valores_invalidos = {"n\u00e3o aplic\u00e1vel", "n/a", "-", ""}
         for chave_raw, valor in atribs.items():
             if chave_raw.startswith("__"):
                 continue
             chave = chave_raw.lower().strip()
             campo = mapa.get(chave)
             if campo and not getattr(produto, campo):
-                setattr(produto, campo, valor.strip().replace("\u00d7", "x")[:150])
+                val_limpo = valor.strip().replace("\u00d7", "x")[:150]
+                if val_limpo.lower() in valores_invalidos:
+                    continue
+                setattr(produto, campo, val_limpo)
 
         # --- Tabela de preços: extrai qtd mínima e preço ---
         qtd_min_raw = atribs.get("__qtd_min__", "")
@@ -863,6 +881,9 @@ class ColetorUtimix:
             m = re.match(r"(\d+)", qtd_min_raw.strip())
             if m:
                 produto.quantidade = m.group(1)
+        # Se não tem tabela de preços mas tem preço, é venda unitária
+        if not produto.quantidade and produto.preco:
+            produto.quantidade = "1"
         preco_tab = atribs.get("__preco_tabela__", "")
         if preco_tab and not produto.preco:
             m = re.search(r"R?\$?\s*([\d,\.]+)", preco_tab)
@@ -914,26 +935,34 @@ class ColetorUtimix:
                 r"[Cc]ertificado\s+[Ii]nmetro\s*[:\-]?\s*([^\n|]{2,60})",
             ],
             "embalagem": [
-                r"[Ee]mbalagem\s*[:\-]?\s*([^\n|]{3,60})",
+                r"[Ee]mbalagem\s*:\s*([^\n|]{3,60})",
+                r"[Tt]ipo\s+[Ee]mbalagem\s*:\s*([^\n|]{3,60})",
             ],
             "quantidade": [
-                r"(?:[Qq]uantidade\s+(?:por\s+)?[Cc]aixa|[Cc]aixa\s+[Cc]om|[Uu]nidades?\s+(?:por|na)\s+[Cc]aixa|[Qq]td\.?\s+[Cc]aixa)\s*[:\-]?\s*(\d+)",
-                r"[Cc]aixa\s+[Cc]om\s+(\d+)\s+(?:unidades?|pç|peças?|und)",
-                r"[Qq]uantidade\s+[Mm][íi]nima\s*[:\-]?\s*(\d+)",
-                r"[Pp]edido\s+[Mm][íi]nimo\s*[:\-]?\s*(\d+)",
+                # Apenas da tabela de preços (não do body text)
+                r"(?:^|\n)(?:[Qq]uantidade\s+(?:por\s+)?[Cc]aixa|[Cc]aixa\s+[Cc]om)\s*:\s*(\d+)",
             ],
             "unidade_caixa": [
                 r"[Cc]aixa\s+[Cc]om\s+(\d+)\s+(?:unidades?|pç|peças?|und)",
             ],
             "composicao": [
-                r"[Cc]omposi[çc][ãa]o\s*[:\-]?\s*([^\n|]{3,80})",
-                r"[Mm]aterial\s*[:\-]?\s*([^\n|]{3,60})",
+                r"[Cc]omposi[çc][ãa]o\s*:\s*([^\n|]{3,80})",
+                r"[Mm]aterial\s*:\s*([^\n|]{3,60})",
+                r"[Ff]eito\s+(?:de|em|com)\s*:\s*([^\n|]{3,60})",
+                r"[Ff]abricado\s+(?:em|de)\s*:\s*([^\n|]{3,60})",
+                r"\bem\s+([Aa]ço\s+[Ii]nox|[Aa]ço|[Pp]lástico|[Mm]etal|[Aa]lumin[ií]o|[Vv]idro|[Mm]adeira|ABS|PP|PVC|Polipropileno|Poliestireno|Silicone|Borracha|Inox|Cerâmica|Alumínio)\b",
+                r"\b([Pp]lástico\s+[A-Za-z]+|[Mm]etal|[Aa]ço|[Vv]idro|[Mm]adeira|ABS|PP|PVC|Alum[ií]nio|Cer[aâ]mica|Silicone|Borracha)\b",
+                r"[Cc]onstru[ií][d]?o\s+[Ee]m\s+([A-Za-z\s]{3,30})(?:\n|\.|,|;|$)",
+                r"[Ff]eito\s+[Ee]m\s+([A-Za-z\s]{3,30})(?:\n|\.|,|;|$)",
+                r"[Dd]e\s+([A-Za-z\s]{3,25})(?:Pol[ií]mero|Resina|Termoplástico)",
+                r"[Ss]uperf[ií]cie\s+[Ee]m\s+([A-Za-z\s]{3,25})(?:\n|\.|,|;|$)",
+                r"[Aa]cabamento\s+[Ee]m\s+([A-Za-z\s]{3,25})(?:\n|\.|,|;|$)",
             ],
             "cor": [
-                r"[Cc]or\s*[:\-]?\s*([^\n|]{2,40})",
+                r"[Cc]or\s*:\s*([^\n|]{2,50})",
             ],
             "tamanho": [
-                r"[Tt]amanho\s*[:\-]?\s*([^\n|]{2,40})",
+                r"(?:^|\n)[Tt]amanho\s*:\s*([^\n|]{2,40})",
             ],
             "referencia": [
                 r"[Rr]efer[eê]ncia\s*[:\-]?\s*([A-Z0-9\-\.]{2,20})",
