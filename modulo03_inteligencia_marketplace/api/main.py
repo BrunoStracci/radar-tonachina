@@ -4,10 +4,11 @@ API REST - FastAPI para Sistema de Consolidação de Fornecedores
 Endpoints:
 - POST /consolidar - Consolida fornecedores
 - POST /categorizar-lote - Categoriza produtos já consolidados usando ML
+- POST /buscar - Busca semântica por texto
+- POST /matching - Matching com marketplace (texto)
+- POST /matching-visual - Matching visual por imagem (CLIP)
 - GET /produtos - Lista produtos
 - GET /produtos/{id} - Busca produto por ID
-- POST /buscar - Busca semântica por texto
-- POST /matching - Matching com marketplace
 - GET /categorias - Lista categorias
 - GET /estatisticas - Estatísticas do sistema
 - POST /cache/invalidar - Invalida cache de embeddings
@@ -203,6 +204,107 @@ class CategorizarLoteResponse(BaseModel):
     produtos: List[ProdutoCategorizado]
     tempo_segundos: float
     timestamp: str
+
+
+class MatchingVisualRequest(BaseModel):
+    """Request para matching visual por imagem"""
+    url_imagem: str = Field(..., description="URL da imagem do produto marketplace")
+    titulo: Optional[str] = Field(None, description="Título do produto (opcional, para score combinado)")
+    threshold: float = Field(70.0, ge=0, le=100, description="Score mínimo de similaridade visual")
+    top_k: int = Field(5, ge=1, le=20, description="Número máximo de resultados")
+    peso_visual: float = Field(1.0, ge=0, le=1, description="Peso do score visual (1.0 = apenas visual)")
+    peso_texto: float = Field(0.0, ge=0, le=1, description="Peso do score de texto (0.0 = sem texto)")
+
+
+class MatchVisual(BaseModel):
+    """Match visual individual"""
+    id_produto: str
+    titulo: str
+    fornecedor: str
+    score_visual: float
+    score_texto: Optional[float]
+    score_combinado: float
+    metodo: str  # "visual_only", "text_only", "hybrid"
+    url_imagem: str
+    preco_custo: Optional[float]
+
+
+class MatchingVisualResponse(BaseModel):
+    """Response do matching visual"""
+    status: str
+    url_imagem_query: str
+    total_matches: int
+    matches: List[MatchVisual]
+    tempo_segundos: float
+    timestamp: str
+
+
+class PrecoSugerirRequest(BaseModel):
+    """Request para sugestão de preço"""
+    produto_id: str = Field(..., description="ID do produto")
+    custo: float = Field(..., gt=0, description="Custo de aquisição")
+    custo_operacional: float = Field(0.0, ge=0, description="Custos operacionais (frete, embalagem)")
+    estrategia: str = Field("preco_medio_mercado", description="Estratégia: maximizar_margem, maximizar_volume, preco_competitivo, preco_medio_mercado, penetracao, skimming")
+    margem_minima: float = Field(0.15, ge=0, le=0.5, description="Margem mínima desejada (0-1)")
+    margem_ideal: float = Field(0.25, ge=0, le=0.6, description="Margem ideal (0-1)")
+    marketplace: str = Field("mercado_livre", description="marketplace ou mercado_livre")
+
+
+class PrecoSugerirResponse(BaseModel):
+    """Response de sugestão de preço"""
+    status: str
+    produto_id: str
+    preco_sugerido: float
+    preco_minimo: float
+    preco_maximo: float
+    margem_bruta: float
+    margem_liquida: float
+    lucro_estimado: float
+    estrategia: str
+    posicao_mercado: str
+    confianca: float
+    justificativa: str
+    riscos: List[str]
+    proximos_passos: List[str]
+    dados_mercado: Optional[Dict] = None
+
+
+class PrecoColetarRequest(BaseModel):
+    """Request para coletar preços de mercado"""
+    titulo: str = Field(..., description="Título do produto")
+    ean: Optional[str] = Field(None, description="Código EAN (opcional)")
+    marketplaces: List[str] = Field(["mercado_livre"], description="Lista de marketplaces")
+
+
+class PrecoMercadoResponse(BaseModel):
+    """Response de preços de mercado"""
+    status: str
+    titulo: str
+    ean: Optional[str]
+    preco_minimo: float
+    preco_maximo: float
+    preco_medio: float
+    preco_mediana: float
+    numero_concorrentes: int
+    margem_maxima_teorica: float
+    dispersao_preco: float
+    precos: List[Dict]
+    data_coleta: str
+
+
+class AlertaResponse(BaseModel):
+    """Response de alerta"""
+    id: str
+    tipo: str
+    prioridade: str
+    titulo: str
+    mensagem: str
+    produto_id: str
+    produto_titulo: str
+    dados_relacionados: Dict
+    data_criacao: str
+    lido: bool
+
 
 @app.get("/")
 async def root():
@@ -712,6 +814,294 @@ async def categorizar_lote(
     )
 
 
+@app.post("/matching-visual", response_model=MatchingVisualResponse)
+async def matching_visual(
+    request: MatchingVisualRequest,
+    current_user: User = Depends(require_user)
+):
+    """
+    Matching visual de produtos usando CLIP
+    
+    **Requer**: Role user
+    
+    Encontra produtos dos fornecedores que são visualmente similares à imagem de query.
+    Usa embeddings visuais do CLIP para comparar imagens.
+    
+    **Fluxo**:
+    1. Download da imagem de query
+    2. Gera embedding visual com CLIP
+    3. Compara com imagens dos produtos consolidados
+    4. Retorna matches ordenados por similaridade
+    
+    **Score Combinado**:
+    - Se `titulo` fornecido: score = (visual * peso_visual) + (texto * peso_texto)
+    - Se apenas imagem: score = visual (100%)
+    
+    **Use cases**:
+    - Encontrar mesmo produto com títulos diferentes
+    - Validar matching por texto com evidência visual
+    - Descobrir produtos visualmente similares
+    """
+    import time
+    from modulo03_inteligencia_marketplace.services.pareador_visual import get_pareador_visual
+    
+    if not pipeline or not pipeline.consolidador.produtos_unificados:
+        raise HTTPException(status_code=400, detail="Nenhum produto consolidado disponível")
+    
+    inicio = time.time()
+    pareador = get_pareador_visual()
+    
+    # Se tem título, usa matching combinado
+    if request.titulo and request.peso_texto > 0:
+        matches = pareador.comparar_produto_marketplace(
+            url_imagem_marketplace=request.url_imagem,
+            titulo_marketplace=request.titulo,
+            produtos_fornecedor=pipeline.consolidador.produtos_unificados,
+            peso_visual=request.peso_visual,
+            peso_texto=request.peso_texto,
+            threshold=request.threshold
+        )
+    else:
+        # Apenas visual
+        matches = pareador.encontrar_matches_visuais(
+            url_imagem_query=request.url_imagem,
+            produtos_candidatos=pipeline.consolidador.produtos_unificados,
+            threshold=request.threshold,
+            top_k=request.top_k
+        )
+    
+    tempo_total = time.time() - inicio
+    
+    # Converte para response format
+    matches_response = []
+    for m in matches:
+        matches_response.append(
+            MatchVisual(
+                id_produto=m['id_produto'],
+                titulo=m['titulo'],
+                fornecedor=m['fornecedor'],
+                score_visual=m.get('score_visual', m.get('score_combinado', 0)),
+                score_texto=m.get('score_texto'),
+                score_combinado=m.get('score_combinado', m.get('score_visual', 0)),
+                metodo=m.get('metodo', 'visual_only'),
+                url_imagem=m['url_imagem'],
+                preco_custo=m.get('preco_custo')
+            )
+        )
+    
+    return MatchingVisualResponse(
+        status="sucesso",
+        url_imagem_query=request.url_imagem,
+        total_matches=len(matches_response),
+        matches=matches_response,
+        tempo_segundos=round(tempo_total, 2),
+        timestamp=datetime.now().isoformat()
+    )
+
+
+@app.post("/preco/coletar", response_model=PrecoMercadoResponse)
+async def coletar_precos(
+    request: PrecoColetarRequest,
+    current_user: User = Depends(require_user)
+):
+    """
+    Coleta preços de concorrentes para um produto
+    
+    **Requer**: Role user
+    
+    Busca preços atuais de produtos similares nos marketplaces configurados.
+    Retorna estatísticas: min, max, média, mediana, número de concorrentes.
+    """
+    from modulo03_inteligencia_marketplace.services.coletor_preco import coletar_precos_produto
+    
+    try:
+        dados_mercado = await coletar_precos_produto(
+            titulo=request.titulo,
+            ean=request.ean,
+            usar_cache=True
+        )
+        
+        return PrecoMercadoResponse(
+            status="sucesso",
+            titulo=dados_mercado.titulo,
+            ean=dados_mercado.ean,
+            preco_minimo=dados_mercado.preco_minimo,
+            preco_maximo=dados_mercado.preco_maximo,
+            preco_medio=dados_mercado.preco_medio,
+            preco_mediana=dados_mercado.preco_mediana,
+            numero_concorrentes=dados_mercado.numero_concorrentes,
+            margem_maxima_teorica=dados_mercado.margem_maxima,
+            dispersao_preco=dados_mercado.dispersao_preco,
+            precos=[{
+                "marketplace": p.marketplace,
+                "vendedor": p.vendedor,
+                "preco": p.preco,
+                "avaliacao": p.avaliacao,
+                "vendas": p.vendas
+            } for p in dados_mercado.precos],
+            data_coleta=dados_mercado.data_coleta.isoformat()
+        )
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao coletar preços: {str(e)}")
+
+
+@app.post("/preco/sugerir", response_model=PrecoSugerirResponse)
+async def sugerir_preco(
+    request: PrecoSugerirRequest,
+    current_user: User = Depends(require_user)
+):
+    """
+    Sugere preço ótimo para um produto
+    
+    **Requer**: Role user
+    
+    Analisa dados de mercado e sugere preço baseado na estratégia escolhida.
+    Considera custos, margens desejadas e posicionamento competitivo.
+    
+    **Estratégias**:
+    - `maximizar_margem`: Preço alto, foco em lucro
+    - `maximizar_volume`: Preço baixo, foco em vendas
+    - `preco_competitivo`: Abaixo da média do mercado
+    - `preco_medio_mercado` (padrão): Equilíbrio entre margem e competitividade
+    - `penetracao`: Preço agressivo para entrar no mercado
+    - `skimming`: Preço premium
+    """
+    from modulo03_inteligencia_marketplace.services.coletor_preco import coletar_precos_produto
+    from modulo03_inteligencia_marketplace.services.sugestor_preco import SugestorPreco, EstrategiaPreco
+    
+    try:
+        # Primeiro coleta dados de mercado
+        dados_mercado = await coletar_precos_produto(
+            titulo=f"Produto {request.produto_id}",
+            ean=None,
+            usar_cache=True
+        )
+        
+        # Mapeia string para enum
+        estrategia_map = {
+            "maximizar_margem": EstrategiaPreco.MAXIMIZAR_MARGEM,
+            "maximizar_volume": EstrategiaPreco.MAXIMIZAR_VOLUME,
+            "preco_competitivo": EstrategiaPreco.PRECO_COMPETITIVO,
+            "preco_medio_mercado": EstrategiaPreco.PRECO_MEDIO_MERCADO,
+            "penetracao": EstrategiaPreco.PENETRACAO,
+            "skimming": EstrategiaPreco.SKIMMING
+        }
+        
+        estrategia = estrategia_map.get(request.estrategia, EstrategiaPreco.PRECO_MEDIO_MERCADO)
+        
+        # Gera sugestão
+        sugestor = SugestorPreco()
+        sugestao = sugestor.sugerir_preco(
+            custo_produto=request.custo,
+            dados_mercado=dados_mercado,
+            estrategia=estrategia,
+            margem_minima_desejada=request.margem_minima,
+            margem_ideal=request.margem_ideal,
+            custo_operacional=request.custo_operacional,
+            marketplace=request.marketplace
+        )
+        
+        return PrecoSugerirResponse(
+            status="sucesso",
+            produto_id=request.produto_id,
+            preco_sugerido=sugestao.preco_sugerido,
+            preco_minimo=sugestao.preco_minimo,
+            preco_maximo=sugestao.preco_maximo,
+            margem_bruta=sugestao.margem_bruta,
+            margem_liquida=sugestao.margem_liquida,
+            lucro_estimado=sugestao.lucro_estimado,
+            estrategia=sugestao.estrategia,
+            posicao_mercado=sugestao.posicao_mercado,
+            confianca=sugestao.confianca,
+            justificativa=sugestao.justificativa,
+            riscos=sugestao.riscos,
+            proximos_passos=sugestao.proximos_passos,
+            dados_mercado={
+                "preco_minimo": dados_mercado.preco_minimo,
+                "preco_maximo": dados_mercado.preco_maximo,
+                "preco_medio": dados_mercado.preco_medio,
+                "numero_concorrentes": dados_mercado.numero_concorrentes
+            } if dados_mercado.numero_concorrentes > 0 else None
+        )
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao sugerir preço: {str(e)}")
+
+
+@app.get("/alertas", response_model=List[AlertaResponse])
+async def listar_alertas(
+    lido: Optional[bool] = Query(None),
+    prioridade: Optional[str] = Query(None),
+    produto_id: Optional[str] = Query(None),
+    current_user: User = Depends(require_user)
+):
+    """
+    Lista alertas de pricing
+    
+    **Requer**: Role user
+    
+    Retorna alertas gerados automaticamente pelo sistema:
+    - Oportunidades de aumentar preço
+    - Riscos de preço alto
+    - Margens negativas ou baixas
+    - Tendências de mercado
+    
+    Filtros opcionais: lido, prioridade, produto_id
+    """
+    from modulo03_inteligencia_marketplace.services.alertas import gerenciador_alertas, PrioridadeAlerta
+    
+    try:
+        # Mapeia string para enum
+        prioridade_enum = None
+        if prioridade:
+            prioridade_map = {
+                "critica": PrioridadeAlerta.CRITICA,
+                "alta": PrioridadeAlerta.ALTA,
+                "media": PrioridadeAlerta.MEDIA,
+                "baixa": PrioridadeAlerta.BAIXA
+            }
+            prioridade_enum = prioridade_map.get(prioridade.lower())
+        
+        alertas = gerenciador_alertas.listar_alertas(
+            lido=lido,
+            prioridade=prioridade_enum,
+            produto_id=produto_id
+        )
+        
+        return [
+            AlertaResponse(
+                id=a.id,
+                tipo=a.tipo.value,
+                prioridade=a.prioridade.value,
+                titulo=a.titulo,
+                mensagem=a.mensagem,
+                produto_id=a.produto_id,
+                produto_titulo=a.produto_titulo,
+                dados_relacionados=a.dados_relacionados,
+                data_criacao=a.data_criacao.isoformat(),
+                lido=a.lido
+            )
+            for a in alertas
+        ]
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao listar alertas: {str(e)}")
+
+
+@app.post("/alertas/{alerta_id}/lido")
+async def marcar_alerta_lido(
+    alerta_id: str,
+    current_user: User = Depends(require_user)
+):
+    """Marca alerta como lido"""
+    from modulo03_inteligencia_marketplace.services.alertas import gerenciador_alertas
+    
+    gerenciador_alertas.marcar_lido(alerta_id, lido=True)
+    
+    return {"status": "sucesso", "alerta_id": alerta_id, "lido": True}
+
+
 @app.get("/healthcheck")
 async def healthcheck():
     """Verifica a saúde do sistema"""
@@ -751,7 +1141,11 @@ Endpoints principais:
   • POST /consolidar - Consolida fornecedores
   • POST /categorizar-lote - Categoriza produtos já consolidados
   • POST /buscar - Busca semântica
-  • POST /matching - Matching com marketplace
+  • POST /matching - Matching com marketplace (texto)
+  • POST /matching-visual - Matching visual por imagem (CLIP)
+  • POST /preco/coletar - Coleta preços de concorrentes
+  • POST /preco/sugerir - Sugere preço ótimo
+  • GET /alertas - Lista alertas de pricing
   • GET /produtos - Lista produtos
   • GET /estatisticas - Estatísticas do sistema
     """)
