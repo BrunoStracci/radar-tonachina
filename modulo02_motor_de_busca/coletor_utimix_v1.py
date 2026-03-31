@@ -465,11 +465,20 @@ class ColetorUtimix:
                 else:
                     url_pagina += f"?page={pagina}"
 
-            try:
-                await page.goto(url_pagina, wait_until="domcontentloaded", timeout=20000)
-                await page.wait_for_timeout(2500)
-            except Exception as e:
-                print(f"    [ERRO] Página {pagina}: {e}")
+            for tentativa in range(3):
+                try:
+                    await page.goto(url_pagina, wait_until="domcontentloaded", timeout=25000)
+                    await page.wait_for_timeout(2500)
+                    break
+                except Exception as e:
+                    msg = str(e)
+                    if tentativa < 2 and ("SUSPENDED" in msg or "FAILED" in msg or "TIMED_OUT" in msg):
+                        print(f"    [RETRY {tentativa+1}] {url_pagina[:50]}...")
+                        await page.wait_for_timeout(5000)
+                    else:
+                        print(f"    [ERRO] Página {pagina}: {msg[:80]}")
+                        break
+            else:
                 break
 
             novos_pagina = 0
@@ -553,9 +562,19 @@ class ColetorUtimix:
             categoria=info.get("categoria", ""),
         )
 
+        for _tentativa in range(3):
+            try:
+                await page.goto(info["url"], wait_until="domcontentloaded", timeout=25000)
+                await page.wait_for_timeout(2500)
+                break
+            except Exception as e:
+                msg = str(e)
+                if _tentativa < 2 and ("SUSPENDED" in msg or "FAILED" in msg or "TIMED_OUT" in msg):
+                    await page.wait_for_timeout(5000)
+                else:
+                    print(f"    [ERRO detalhes goto] {info['url'][:60]}: {msg[:60]}")
+                    return produto
         try:
-            await page.goto(info["url"], wait_until="domcontentloaded", timeout=25000)
-            await page.wait_for_timeout(2500)
 
             # --- 1. JSON-LD Schema.org (método principal) ---
             jsonld = await page.evaluate("""() => {
@@ -574,7 +593,7 @@ class ColetorUtimix:
             }""")
 
             if jsonld:
-                produto.titulo = (jsonld.get("name") or "").strip()
+                produto.titulo = self._limpar_titulo((jsonld.get("name") or "").strip())
                 if jsonld.get("description"):
                     produto.descricao = jsonld["description"][:600].strip()
                 if jsonld.get("sku"):
@@ -585,7 +604,9 @@ class ColetorUtimix:
                         oferta = oferta[0]
                     preco = oferta.get("price") or oferta.get("lowPrice")
                     if preco:
-                        produto.preco = f"R$ {preco}"
+                        # Normaliza para formato BR (vírgula decimal)
+                        preco_str = str(preco).replace(".", ",")
+                        produto.preco = f"R$ {preco_str}"
                 imagens = jsonld.get("image") or []
                 if isinstance(imagens, str):
                     imagens = [imagens]
@@ -616,7 +637,7 @@ class ColetorUtimix:
                         if await el.count() > 0:
                             texto = (await el.inner_text()).strip()
                             if texto:
-                                produto.titulo = texto
+                                produto.titulo = self._limpar_titulo(texto)
                                 break
                     except:
                         continue
@@ -624,7 +645,9 @@ class ColetorUtimix:
             # Fallback de título = <title> da página
             if not produto.titulo:
                 t = await page.title()
-                produto.titulo = re.sub(r"\s*[|\-–]\s*Utimix.*", "", t, flags=re.IGNORECASE).strip()
+                produto.titulo = self._limpar_titulo(
+                    re.sub(r"\s*[|\-–]\s*Utimix.*", "", t, flags=re.IGNORECASE).strip()
+                )
 
             # --- 3. Preço via HTML ---
             if not produto.preco:
@@ -749,10 +772,37 @@ class ColetorUtimix:
             except:
                 pass
 
+            # --- Normalização final ---
+            for campo in ("dimensoes", "comprimento", "largura", "altura"):
+                v = getattr(produto, campo)
+                if v:
+                    setattr(produto, campo, v.replace("\u00d7", "x").replace("  ", " ").strip())
+
         except Exception as e:
             print(f"    [ERRO detalhes] {info['url'][:60]}: {e}")
 
         return produto
+
+    # ------------------------------------------------------------------
+    # Limpeza de título
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _limpar_titulo(titulo: str) -> str:
+        """Remove sufixos de marketing do título (ex: 'no Atacado - Utimix Importadora')."""
+        # Remove sufixos comuns do Utimix
+        titulo = re.sub(
+            r"\s*[-–|]\s*(?:no\s+[Aa]tacado\s*[-–]?\s*)?[Uu]timix.*$",
+            "", titulo, flags=re.IGNORECASE
+        ).strip()
+        titulo = re.sub(
+            r"\s+no\s+[Aa]tacado\s*$", "", titulo, flags=re.IGNORECASE
+        ).strip()
+        # Remove prefixos promocionais como "[OFERTA 🔥]", "[NOVO]", "[DESTAQUE]"
+        titulo = re.sub(r"^\s*\[[^\]]{0,30}\]\s*", "", titulo).strip()
+        # Remove emojis/símbolos decorativos iniciais (blocos Unicode não-alfanuméricos)
+        titulo = re.sub(r"^[\U0001F000-\U0001FFFF\u2600-\u27BF\u2700-\u27BF]+\s*", "", titulo).strip()
+        return titulo
 
     # ------------------------------------------------------------------
     # Extração de atributos via regex
@@ -889,11 +939,11 @@ class ColetorUtimix:
                         if not produto.comprimento: produto.comprimento = f"{grupos[0]} {grupos[3]}"
                         if not produto.largura:     produto.largura     = f"{grupos[1]} {grupos[3]}"
                         if not produto.altura:      produto.altura      = f"{grupos[2]} {grupos[3]}"
-                        produto.dimensoes = f"{grupos[0]} x {grupos[1]} x {grupos[2]} {grupos[3]}"
+                        produto.dimensoes = f"{grupos[0]} x {grupos[1]} x {grupos[2]} {grupos[3]}".replace("\u00d7", "x")
                     elif len(grupos) >= 3:
                         if not produto.largura:     produto.largura     = f"{grupos[0]} {grupos[2]}"
                         if not produto.comprimento: produto.comprimento = f"{grupos[1]} {grupos[2]}"
-                        produto.dimensoes = f"{grupos[0]} x {grupos[1]} {grupos[2]}"
+                        produto.dimensoes = f"{grupos[0]} x {grupos[1]} {grupos[2]}".replace("\u00d7", "x")
                     break
 
         # --- Peso ---
