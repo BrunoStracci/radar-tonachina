@@ -1,0 +1,42 @@
+# Arquivos de ambiente e credenciais
+.env
+.env.local
+.env.*.local
+*.env
+
+# Bancos de dados e caches
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+cache_*.db
+dados/cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+logs/
+logs_do_robo/
+*.log
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Pasta de dados sensíveis
+dados/planilhas/
+dados/debug/
+dados/screenshots/
+
+# Arquivos de IDE
+.windsurf/
+.vscode/
+.idea/
+
+# Outros
+.DS_Store
+Thumbs.db

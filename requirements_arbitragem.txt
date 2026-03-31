@@ -1,0 +1,32 @@
+# ========== SISTEMA DE ARBITRAGEM TÁTICA MULTIMODAL ==========
+# Dependências para o módulo03_inteligencia_marketplace
+
+# APIs e HTTP
+requests==2.31.0
+requests-oauthlib==1.3.1
+
+# Scraping (para Mercado Livre - futuro)
+playwright==1.41.0
+beautifulsoup4==4.12.3
+lxml==5.1.0
+
+# Pareamento e IA
+rapidfuzz==3.6.1
+sentence-transformers==2.3.1
+torch==2.1.2
+pillow==10.2.0
+
+# Machine Learning (Fase 3)
+scikit-learn==1.4.0
+pandas==2.2.0
+numpy==1.26.0
+
+# Persistência e Configuração
+python-dotenv==1.0.0
+
+# Dashboard (Fase 2)
+streamlit==1.31.0
+plotly==5.18.0
+
+# Utilitários
+python-dateutil==2.8.2

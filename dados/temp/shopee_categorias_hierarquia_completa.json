@@ -1,0 +1,44 @@
+[
+  {
+    "id": "110",
+    "nome": "Roupas Femininas",
+    "url": "https://shopee.com.br/Roupas-Femininas-cat.110",
+    "nivel": 0,
+    "subcategorias": []
+  },
+  {
+    "id": "111",
+    "nome": "Sapatos Femininos",
+    "url": "https://shopee.com.br/Sapatos-Femininos-cat.111",
+    "nivel": 0,
+    "subcategorias": []
+  },
+  {
+    "id": "130",
+    "nome": "Celulares e Dispositivos",
+    "url": "https://shopee.com.br/Celulares-e-Dispositivos-cat.130",
+    "nivel": 0,
+    "subcategorias": []
+  },
+  {
+    "id": "181",
+    "nome": "Casa e Construção",
+    "url": "https://shopee.com.br/Casa-e-Construcao-cat.181",
+    "nivel": 0,
+    "subcategorias": []
+  },
+  {
+    "id": "112",
+    "nome": "Roupas Masculinas",
+    "url": "https://shopee.com.br/Roupas-Masculinas-cat.112",
+    "nivel": 0,
+    "subcategorias": []
+  },
+  {
+    "id": "113",
+    "nome": "Calçados Masculinos",
+    "url": "https://shopee.com.br/Calcados-Masculinos-cat.113",
+    "nivel": 0,
+    "subcategorias": []
+  }
+]

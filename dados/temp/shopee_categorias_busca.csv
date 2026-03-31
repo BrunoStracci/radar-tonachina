@@ -1,0 +1,259 @@
+CATEGORIA,SUBCATEGORIA,3O_NIVEL,4O_NIVEL,5O_NIVEL,ID_CATEGORIA
+Roupas Femininas,Roupas de Maternidade,Roupas de amamentação,-,-,100396
+Roupas Femininas,Roupas de Maternidade,Sutiã de amamentação,-,-,100393
+Roupas Femininas,Roupas de Maternidade,Vestido de maternidade,-,-,100394
+Roupas Femininas,Roupas de Maternidade,Blusas de maternidade,-,-,100395
+Roupas Femininas,Roupas de Maternidade,Conjuntos de maternidade,-,-,100397
+Roupas Femininas,Roupas de Maternidade,Calças de maternidade,-,-,100398
+Roupas Femininas,Roupas de Maternidade,Outros,-,-,100399
+Roupas Femininas,Roupas Tradicionais,Blusas,-,-,100400
+Roupas Femininas,Roupas Tradicionais,Calças,-,-,100401
+Roupas Femininas,Roupas Tradicionais,Conjuntos,-,-,100402
+Roupas Femininas,Roupas Tradicionais,Vestidos,-,-,100403
+Roupas Femininas,Roupas Tradicionais,Outros,-,-,100404
+Roupas Femininas,Lingerie e Roupa Íntima,Roupa íntima térmica,-,-,100383
+Roupas Femininas,Lingerie e Roupa Íntima,Conjuntos,-,-,100380
+Roupas Femininas,Lingerie e Roupa Íntima,Sutiãs,-,-,100381
+Roupas Femininas,Lingerie e Roupa Íntima,Calcinhas,-,-,100382
+Sapatos Femininos,Cuidados com Calçados e Acessórios,Desodorantes de Calçados,-,-,100598
+Sapatos Femininos,Cuidados com Calçados e Acessórios,Ferramentas de Cuidados e Limpeza de Calçados,-,-,100601
+Sapatos Femininos,Cuidados com Calçados e Acessórios,Palmilhas e Forros de Calcanhar,-,-,100599
+Sapatos Femininos,Cuidados com Calçados e Acessórios,Calçadeiras e Formas de Sapato,-,-,100600
+Sapatos Femininos,Cuidados com Calçados e Acessórios,Cadarços,-,-,100602
+Sapatos Femininos,Cuidados com Calçados e Acessórios,Outros,-,-,100603
+Moda Infantil,Calçados de Menino,Botas,-,-,101059
+Moda Infantil,Calçados de Menino,Sandálias,-,-,101060
+Moda Infantil,Calçados de Menino,Tênis,-,-,101061
+Moda Infantil,Calçados de Menino,Chinelos,-,-,101062
+Moda Infantil,Calçados de Menino,Sapatos Formais,-,-,101063
+Moda Infantil,Calçados de Menino,Mocassins,-,-,101064
+Moda Infantil,Calçados de Menino,Outros,-,-,101065
+Moda Infantil,Calçados de Menina,Botas,-,-,101066
+Moda Infantil,Calçados de Menina,Sandálias,-,-,101067
+Moda Infantil,Calçados de Menina,Tênis,-,-,101068
+Automóveis,Peças Adicionais para Automóveis,Eletrônicos,Ignição,Bobinas de Ignição,101929
+Automóveis,Peças Adicionais para Automóveis,Eletrônicos,Ignição,Velas de Ignição,101930
+Automóveis,Peças Adicionais para Automóveis,Eletrônicos,Ignição,Outros,101931
+Automóveis,Peças Adicionais para Automóveis,Eletrônicos,Baterias e Acessórios,-,101907
+Automóveis,Peças Adicionais para Automóveis,Eletrônicos,Iluminação,-,101908
+Automóveis,Peças Adicionais para Automóveis,Eletrônicos,Outros,-,101909
+Eletrodomésticos,Peças e Circuitos Elétricos,Alarmes de Casa,-,-,100218
+Casa e Decoração,Organizadores para Casa,Cabides,-,-,101253
+Casa e Decoração,Organizadores para Casa,"Caixas, Bolsas e Cestas de Armazenamento",-,-,101254
+Casa e Decoração,Organizadores para Casa,Caixas de Armazenamento de Sapatos e Sapateiras,-,-,101255
+Casa e Decoração,Organizadores para Casa,Ganchos,-,-,101256
+Casa e Decoração,Organizadores para Casa,Sacos e Cestos de Roupa,-,-,101257
+Casa e Decoração,Organizadores para Casa,Organizadores de Mesa,-,-,101258
+Casa e Decoração,Organizadores para Casa,Organizadores de Guarda-Roupas,-,-,101259
+Casa e Decoração,Organizadores para Casa,Organizadores de Joias,-,-,101260
+Casa e Decoração,Organizadores para Casa,Porta-Papéis,-,-,101261
+Casa e Decoração,Organizadores para Casa,Outros,-,-,101262
+Casa e Decoração,Fragrância da Casa e Aromaterapia,Purificadores de Ar e Fragrâncias Caseiras,-,-,101127
+Casa e Decoração,Fragrância da Casa e Aromaterapia,Óleos Essenciais,-,-,101128
+Casa e Decoração,Fragrância da Casa e Aromaterapia,Difusores e Queimadores de Óleo,-,-,101129
+Casa e Decoração,Fragrância da Casa e Aromaterapia,Outros,-,-,101130
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Adesivos e Fitas Industriais,-,-,101186
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Outros,-,101648
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Almofadas e Bolinhas de Algodão,-,101649
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Bolsas e Organizadores de Maquiagem,-,101650
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Espelhos,-,101651
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Limpadores de Escova de Maquiagem,-,101652
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Pincéis de Maquiagem,-,101653
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Esponjas e Aplicadores,-,101654
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Curvex,-,101655
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Modelos de Sobrancelha,-,101656
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Cílios Postiços,-,101657
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Fita e Cola para Cílios,-,101658
+Beleza,Utensílios de Beleza,Acessórios de Maquiagem,Apontadores de Lápis,-,101659
+Beleza,Utensílios de Beleza,Utensílios de Cuidados Faciais,Vaporizadores Faciais,-,101660
+Beleza,Utensílios de Beleza,Utensílios de Cuidados Faciais,Ferramentas de Emagrecimento e Massagem Facial,-,101661
+Beleza,Utensílios de Beleza,Utensílios de Cuidados Faciais,Ferramentas de Limpeza Facial,-,101662
+Beleza,Utensílios de Beleza,Utensílios de Cuidados Faciais,Outros,-,101663
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Esportes de Prancha,Skates e Patins,-,101839
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Esportes de Prancha,Scooters e Monociclos Elétricos,-,101840
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Esportes de Prancha,Segways e Hoverboards,-,101841
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Esportes de Prancha,Capacetes e Equipamentos de Proteção,-,101842
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Esportes de Prancha,Outros,-,101843
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Patinação no Gelo e Esportes de Inverno,-,-,101291
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Anzóis de Pesca,-,101816
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Varas e Molinetes de Pesca,-,101817
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Localizadores de Peixes,-,101818
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Linhas de Pesca,-,101819
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Iscas,-,101820
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Bolsas de Pesca,-,101821
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Redes de Pesca,-,101822
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Pescaria,Outros,-,101823
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Ciclismo,Bicicletas,-,101824
+Esportes e Atividades ao Ar Livre,Equipamentos Esportivos e Recreação ao Ar Livre,Ciclismo,Peças e Acessórios para Bicicletas,-,101825
+Moda Infantil,Roupas Infantis,Casacos Simples,-,-,101016
+Moda Infantil,Roupas Infantis,Casacos de Inverno,-,-,101017
+Moda Infantil,Roupas Infantis,Vestidos,-,-,101018
+Moda Infantil,Roupas Infantis,Calças,Calças e Leggings,-,101740
+Moda Infantil,Roupas Infantis,Calças,Bermudas,-,101741
+Moda Infantil,Roupas Infantis,Calças,Saias,-,101742
+Moda Infantil,Roupas Infantis,Calças,Outros,-,101743
+Moda Infantil,Roupas Infantis,Pijamas,-,-,101020
+Moda Infantil,Roupas Infantis,Blusas,-,-,101021
+Moda Infantil,Roupas Infantis,Bodys e Macacões,-,-,101022
+Moda Infantil,Roupas Infantis,Conjuntos,-,-,101023
+Moda Infantil,Roupas Infantis,Traje de banho,-,-,101024
+Moda Infantil,Roupas Infantis,Outros,-,-,101025
+Moda Infantil,Acessórios Infantis,Bolsas e Bagagens,Mochilas,-,101744
+Moda Infantil,Acessórios Infantis,Bolsas e Bagagens,Bolsas Transversais e de ombro,-,101745
+Moda Infantil,Acessórios Infantis,Bolsas e Bagagens,Bagagens e Bolsas de Rodas,-,101746
+Automóveis,Ferramentas Automotivas,"Ferramentas de Teste, Diagnóstico e Reparo",-,-,101458
+Automóveis,Ferramentas Automotivas,Detectores de Pressão dos Pneus,-,-,101459
+Automóveis,Ferramentas Automotivas,Outros,-,-,101460
+Automóveis,Cuidados Automotivos,Lavagem e Ceras,-,-,101461
+Automóveis,Cuidados Automotivos,Tratamento para Vidros e Impermeabilizantes,-,-,101462
+Automóveis,Cuidados Automotivos,Cuidados Internos,-,-,101463
+Automóveis,Cuidados Automotivos,Cuidados com Pneus e Rodas,-,-,101464
+Automóveis,Cuidados Automotivos,"Polimento, Revestimento e Selantes",-,-,101465
+Automóveis,Cuidados Automotivos,Outros,-,-,101466
+Automóveis,Óleos e Lubrificantes Automotivos,Fluidos Automotivos,Fluídos de Freio,-,101910
+Automóveis,Óleos e Lubrificantes Automotivos,Fluidos Automotivos,Fluídos de Transmissão,-,101911
+Automóveis,Óleos e Lubrificantes Automotivos,Fluidos Automotivos,Outros,-,101912
+Automóveis,Óleos e Lubrificantes Automotivos,Óleos,-,-,101467
+Automóveis,Óleos e Lubrificantes Automotivos,Aditivos e Economia de Combustível,-,-,101468
+Automóveis,Óleos e Lubrificantes Automotivos,Graxas e Lubrificantes,-,-,101469
+Automóveis,Chaveiros e Capas de Chaves Automotivas,-,-,-,100753
+Livros e Revistas,Livros,Livros Infantis,-,-,101541
+Livros e Revistas,Livros,Livros Para Bebês,-,-,101571
+Livros e Revistas,Livros,Adesivos e Livros para Colorir,-,-,101569
+Livros e Revistas,Livros,HQ's e Mangás,-,-,101540
+Livros e Revistas,Livros,"Agricultura, Silvicultura e Pesca",-,-,101542
+Livros e Revistas,Livros,"Artes, Design e Fotografia",-,-,101544
+Livros e Revistas,Livros,Receitas e Culinária,-,-,101545
+Livros e Revistas,Livros,Negócios e Investimentos,-,-,101546
+Livros e Revistas,Livros,"Políticas, Direito e Ciências Sociais",-,-,101547
+Livros e Revistas,Livros,Computadores e Tecnologia,-,-,101548
+Livros e Revistas,Livros,"Saúde, Bem-Estar e Dieta",-,-,101549
+Livros e Revistas,Livros,Viagens e Turismo,-,-,101550
+Livros e Revistas,Livros,Idiomas e Dicionários,-,-,101551
+Livros e Revistas,Livros,Hobbies,-,-,101552
+Livros e Revistas,Livros,Literatura LGBTQ+,-,-,101553
+Livros e Revistas,Livros,Novelas,-,-,101554
+Casa e Decoração,Artigos de Cozinha,Armazenamento de Alimentos,-,-,101220
+Casa e Decoração,Louça,Protetor para Alimentos,-,-,101246
+Eletrodomésticos,Utensílios de Cozinha,Processadores de Alimentos e Moedores de Carne,-,-,100203
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Brinquedos para Pássaros,-,101679
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Brinquedos para Cachorros e Gatos,Bastões,101925
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Brinquedos para Cachorros e Gatos,"Mordedores, Ossos e Bolinhas",101926
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Brinquedos para Cachorros e Gatos,Frisbees,101927
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Brinquedos para Cachorros e Gatos,Outros,101928
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Brinquedos para Animais Domésticos Pequenos,-,101678
+Animais Domésticos,Acessórios para Animais de Estimação,Brinquedos,Outros,-,101680
+Mãe e Bebê,Brinquedos,Brinquedos para Bebês e Crianças Pequenas,Brinquedos de Banho,-,101716
+Mãe e Bebê,Brinquedos,Brinquedos para Bebês e Crianças Pequenas,Tapetes para Brincar,-,101714
+Mãe e Bebê,Brinquedos,Brinquedos para Bebês e Crianças Pequenas,Chiqueirinho,-,101715
+Mãe e Bebê,Brinquedos,Brinquedos para Bebês e Crianças Pequenas,Móbiles e Chocalhos para Berços,-,101717
+Mãe e Bebê,Brinquedos,Brinquedos para Bebês e Crianças Pequenas,Mordedores,-,101718
+Mãe e Bebê,Brinquedos,Brinquedos para Bebês e Crianças Pequenas,Outros,-,101719
+Mãe e Bebê,Brinquedos,Brinquedos de Blocos,-,-,101007
+Mãe e Bebê,Brinquedos,Bonecas e Brinquedos de Pelúcia,Brinquedos de Pelúcia,-,101722
+Mãe e Bebê,Brinquedos,Bonecas e Brinquedos de Pelúcia,Bonecas e Acessórios,-,101720
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Caixas de Ferramentas,-,101794
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Ferramentas de Soldagem Elétrica,-,101809
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Fitas Métricas,-,101795
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Conjuntos de Chaves,-,101796
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Martelos,-,101797
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Alicates,-,101798
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,"Pregos, Parafusos e Fechos",-,101799
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,"Brocas, Chaves de Fenda e Acessórios",-,101800
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,"Serras, Máquinas de Corte e Esmerilhadeiras",-,101801
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Lavadora de Alta Pressão,-,101802
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Geradores de Energia,-,101803
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Testadores Elétricos e Multímetros,-,101804
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Níveis e Rodas de Medição,-,101805
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Telêmetros,-,101806
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,Compressores de Ar,-,101807
+Casa e Decoração,Ferramentas e Melhorias para a Casa,Ferramentas,"Lixas, Lixadeiras Elétricas e Acessórios",-,101808
+Casa e Decoração,Móveis,Almofadas,-,-,101166
+Casa e Decoração,Móveis,Batentes de Porta,-,-,101167
+Casa e Decoração,Móveis,"Estruturas de Cama, Cabeceiras e Colchões",-,-,101168
+Casa e Decoração,Móveis,Escrivaninhas e Mesas,-,-,101169
+Casa e Decoração,Móveis,Guarda-Roupas,-,-,101170
+Casa e Decoração,Móveis,"Bancos, Cadeiras e Banquetas",-,-,101171
+Casa e Decoração,Móveis,Sofás,-,-,101172
+Casa e Decoração,Móveis,Armários e Gabinetes,-,-,101173
+Casa e Decoração,Móveis,Prateleiras e Racks,-,-,101174
+Casa e Decoração,Móveis,Outros,-,-,101175
+Casa e Decoração,Decoração,Capas para Móveis e Eletrodomésticos,-,-,101154
+Celulares e Dispositivos,Acessórios,Ventiladores Móveis e USB,-,-,100277
+Celulares e Dispositivos,Acessórios,Luzes Móveis e USB,-,-,100285
+Animais Domésticos,Acessórios para Animais de Estimação,Móveis para Animais Domésticos,Camas e Tapetes,-,101681
+Animais Domésticos,Acessórios para Animais de Estimação,Móveis para Animais Domésticos,Casinhas,-,101682
+Animais Domésticos,Acessórios para Animais de Estimação,Móveis para Animais Domésticos,Habitats e Acessórios,-,101683
+Relógios,Relógios Femininos,-,-,-,100573
+Relógios,Relógios Masculinos,-,-,-,100574
+Relógios,Acessórios de Relógios,Correntes e Pulseiras,-,-,100614
+Relógios,Acessórios de Relógios,Ferramentas de Serviço,-,-,100615
+Relógios,Acessórios de Relógios,Fivelas,-,-,100616
+Relógios,Acessórios de Relógios,Baterias,-,-,100617
+Relógios,Acessórios de Relógios,Caixas,-,-,100618
+Relógios,Acessórios de Relógios,Outros,-,-,100619
+Relógios,Conjuntos e Pares de Relógios,-,-,-,100575
+Relógios,Outros,-,-,-,100577
+Moda Infantil,Acessórios Infantis,Relógios,-,-,101034
+Casa e Decoração,Decoração,Relógios,-,-,101158
+Celulares e Dispositivos,Celulares,-,-,-,100073
+Celulares e Dispositivos,Acessórios,Lentes de Celular,-,-,100275
+Celulares e Dispositivos,Acessórios,Suportes para Celular,-,-,100279
+Celulares e Dispositivos,Acessórios,Bolsas para Celular,-,-,100283
+Celulares e Dispositivos,Acessórios,Capas,Capas para Celular,-,100490
+Celulares e Dispositivos,Acessórios,Capas,Capas para Tablet,-,100489
+Celulares e Dispositivos,Acessórios,Capas,Outros,-,100491
+Celulares e Dispositivos,Acessórios,Correias para Celular e Chaveiros,-,-,100280
+Celulares e Dispositivos,Acessórios,"Cabos, Carregadores e Conversores",Cabos e Conversores para Celular,-,100481
+Celulares e Dispositivos,Acessórios,"Cabos, Carregadores e Conversores","Capas, protetores e enroladores de cabos",-,100479
+Celulares e Dispositivos,Acessórios,"Cabos, Carregadores e Conversores",Adapt-BRadores para Viagens,-,100480
+Celulares e Dispositivos,Acessórios,"Cabos, Carregadores e Conversores",Carregadores,-,100482
+Celulares e Dispositivos,Acessórios,"Cabos, Carregadores e Conversores",Docas e Suportes,-,100483
+Celulares e Dispositivos,Acessórios,"Cabos, Carregadores e Conversores",Outros,-,100484
+Celulares e Dispositivos,Acessórios,Flashes para Celular e Luzes para Selfies,-,-,100276
+Celulares e Dispositivos,Acessórios,Acessórios de Selfie,Pau de Selfie,-,100475
+Computadores e Acessórios,Computadores Desktop,Computador Desktop,-,-,101944
+Computadores e Acessórios,Computadores Desktop,Mini Computador,-,-,101945
+Computadores e Acessórios,Computadores Desktop,Servidor de Computador,-,-,101946
+Computadores e Acessórios,Computadores Desktop,Computador All-in-One,-,-,101947
+Computadores e Acessórios,Computadores Desktop,Outros,-,-,101948
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Coolers e Dissipadores de Calor,-,-,101949
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Processadores,-,-,101950
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Placas-mãe,-,-,101951
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Placas de Vídeo,-,-,101952
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Pasta Térmica,-,-,101953
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Unidades de Alimentação de Energia,-,-,101954
+Computadores e Acessórios,Componentes de Computadores e Notebooks,RAM,-,-,101955
+Computadores e Acessórios,Componentes de Computadores e Notebooks,UPS e Estabilizadores,-,-,101956
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Gabinetes,-,-,101957
+Computadores e Acessórios,Componentes de Computadores e Notebooks,Drives Ópticos,-,-,101958
+Câmeras e Drones,Câmeras,Câmeras Mirroless,-,-,101093
+Câmeras e Drones,Câmeras,Câmeras de Ação,-,-,101094
+Câmeras e Drones,Câmeras,Câmeras de Vídeo,-,-,101095
+Câmeras e Drones,Câmeras,Câmeras Instantâneas,-,-,101096
+Câmeras e Drones,Câmeras,Câmeras Analógicas,-,-,101097
+Câmeras e Drones,Câmeras,Compactadas,-,-,101092
+Câmeras e Drones,Câmeras,DSLRs,-,-,101098
+Câmeras e Drones,Câmeras,Outros,-,-,101099
+Câmeras e Drones,Acessórios de Câmera,Bolsas e Capas de Câmera,-,-,101116
+Câmeras e Drones,Acessórios de Câmera,Flash,-,-,101110
+Câmeras e Drones,Acessórios de Câmera,Acessórios de Flash,Gatilhos de Flash,-,102021
+Câmeras e Drones,Acessórios de Câmera,Acessórios de Flash,Difusores de Flash,-,102022
+Câmeras e Drones,Acessórios de Câmera,Acessórios de Flash,Outros,-,102023
+Câmeras e Drones,Acessórios de Câmera,Estabilizadores,-,-,101112
+Câmeras e Drones,Acessórios de Câmera,Equipamentos de Iluminação e Estúdio,-,-,101113
+Câmeras e Drones,Acessórios de Câmera,Papéis e Filtros de Fotografia,-,-,101114
+Áudio,Áudio e Alto Falantes para Casa,Alto-Falantes,-,-,100625
+Áudio,Áudio e Alto Falantes para Casa,Sistema de Home Theather,-,-,100626
+Áudio,Áudio e Alto Falantes para Casa,Receptores AV,-,-,100627
+Áudio,Áudio e Alto Falantes para Casa,Outros,-,-,100628
+Áudio,Cabos e Conversores de Áudio e Vídeo,-,-,-,100583
+Áudio,"Fones de Ouvido, Headphones e Headsets",-,-,-,100578
+Áudio,Reprodutores de Mídia,Reprodutores de MP3 e MP4,-,-,100620
+Áudio,Reprodutores de Mídia,"Reprodutores de CD, DVD e Blu-Ray",-,-,100621
+Áudio,Reprodutores de Mídia,Gravadores de Voz,-,-,100622
+Áudio,Reprodutores de Mídia,Reprodutores de Rádio e Cassete,-,-,100623
+Áudio,Reprodutores de Mídia,Outros,-,-,100624
+Áudio,Microfones,-,-,-,100580
+Áudio,Amplificadores e Mixers,-,-,-,100581
+Áudio,Outros,-,-,-,100584

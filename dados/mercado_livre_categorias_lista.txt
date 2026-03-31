@@ -1,0 +1,640 @@
+Acessórios para Veículos
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Agro
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Alimentos e Bebidas
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Animais
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Antiguidades e Coleções
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Arte, Papelaria e Armarinho
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Bebês
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Beleza e Cuidado Pessoal
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Brinquedos e Hobbies
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Calçados, Roupas e Bolsas
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Câmeras e Acessórios
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Carros, Motos e Outros
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Casa, Móveis e Decoração
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Celulares e Telefones
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Construção
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Eletrodomésticos
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Eletrônicos, Áudio e Vídeo
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Esportes e Fitness
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Ferramentas
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Festas e Lembrancinhas
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Games
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Imóveis
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Indústria e Comércio
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Informática
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Ingressos
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Instrumentos Musicais
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Joias e Relógios
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Livros, Revistas e Comics
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Música, Filmes e Seriados
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Saúde
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Serviços
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+
+Serviços de Vehículos
+  - Casa e Móveis
+  - Eletrodomésticos
+  - Esportes e Fitness
+  - Ferramentas
+  - Construção
+  - Indústria e Comércio
+  - Pet Shop
+  - Saúde
+  - Acessórios para Veículos
+  - Beleza e Cuidado Pessoal
+  - Moda
+  - Bebês
+  - Brinquedos
+  - Celulares e Telefones
+  - Informática
+  - Câmeras e Acessórios
+  - Eletrônicos, Áudio e Vídeo
+  - Games
+

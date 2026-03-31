@@ -1,0 +1,434 @@
+[
+  {
+    "url": "https://seller.shopee.com.br/help/api/v3/global_category/list/?page=1&size=16&SPC_CDS=18a5e2b9-5b0e-48c7-90df-355cad7b2267&SPC_CDS_VER=2",
+    "data": {
+      "msg": "success",
+      "code": 0,
+      "data": {
+        "total": 1459,
+        "global_cats": [
+          {
+            "category_name": "Regatas",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890036,
+            "images": [
+              "https://cf.shopee.sg/file/12eb081aa1e26f3e58111e6fcbc32f52",
+              "https://cf.shopee.sg/file/55d11039deaafd25471fb963245e55b3",
+              "https://cf.shopee.sg/file/7d008be73b420bbf951fda488a0d629e"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100350,
+                "category_name": "Regatas"
+              }
+            ],
+            "category_id": 100350,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Top faixa e Croppeds",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890036,
+            "images": [
+              "https://cf.shopee.sg/file/34b9c735f143d5e8808ee538e9b4f433",
+              "https://cf.shopee.sg/file/62f2e1f547412f370e070a235952796b",
+              "https://cf.shopee.sg/file/43c160b57461bd0e872680c415cdbf84"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100351,
+                "category_name": "Top faixa e Croppeds"
+              }
+            ],
+            "category_id": 100351,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Camisetas",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890036,
+            "images": [
+              "https://cf.shopee.sg/file/8238b032554f70a7a42630c3ed1795f6",
+              "https://cf.shopee.sg/file/5890daabcfae9d6ae13a5521c2659293",
+              "https://cf.shopee.sg/file/c6fbc3053b53a3bc8dd18fe928439651"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100352,
+                "category_name": "Camisetas"
+              }
+            ],
+            "category_id": 100352,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Camisas e Blusas",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/732382bebfc3258b6c363ef0993c47e4",
+              "https://cf.shopee.sg/file/2545af5ebeb479801d1da5b1dc4d6dfe",
+              "https://cf.shopee.sg/file/a820a8c8aa6df6b55a4d3f0dae93517d"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100353,
+                "category_name": "Camisas e Blusas"
+              }
+            ],
+            "category_id": 100353,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Camisas Polo",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/af12864dd8a53d1f4fda5df6e21f429b",
+              "https://cf.shopee.sg/file/36bf69b51ad267f38bbb9666c8c701b4",
+              "https://cf.shopee.sg/file/4af7a859b7930c80b3d9bf6ae767a5ba"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100354,
+                "category_name": "Camisas Polo"
+              }
+            ],
+            "category_id": 100354,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Body",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/8cc0893914a9adc268cffc596a6e777d",
+              "https://cf.shopee.sg/file/61374bf33f79df338b88bd8d5a930548",
+              "https://cf.shopee.sg/file/eab27e3016084f4e1c2ac9364e6fcdb4"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100355,
+                "category_name": "Body"
+              }
+            ],
+            "category_id": 100355,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Outros",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/b2e7de99056d858cdd84af9c7f7017cd",
+              "https://cf.shopee.sg/file/14c7c9e567bdbd31ad5f66e7246d3773",
+              "https://cf.shopee.sg/file/0cdfe687ab08ff892439e591e9e1c156"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100099,
+                "category_name": "Blusas"
+              },
+              {
+                "category_id": 100356,
+                "category_name": "Outros"
+              }
+            ],
+            "category_id": 100356,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Leggings e Treggings",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/8e15388939061fb894e78499060fd89c",
+              "https://cf.shopee.sg/file/41464c1f103ce750eb6e4a1d5a581e62",
+              "https://cf.shopee.sg/file/db46adbf34e3fca9e9324d282cafb9ce"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100100,
+                "category_name": "Calças e Leggings"
+              },
+              {
+                "category_id": 100357,
+                "category_name": "Leggings e Treggings"
+              }
+            ],
+            "category_id": 100357,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Calças",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/044a68b6ecba5c93c65569a4e94f9a7a",
+              "https://cf.shopee.sg/file/34aa84a07bd00e6c9e61a2face3e01e8",
+              "https://cf.shopee.sg/file/1b8a8e7997b0466538468af1a26b8748"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100100,
+                "category_name": "Calças e Leggings"
+              },
+              {
+                "category_id": 100358,
+                "category_name": "Calças"
+              }
+            ],
+            "category_id": 100358,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Outros",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/abf791298be2c83b4e42a7323c22fc39",
+              "https://cf.shopee.sg/file/05dea6a0534c50ef511f332ac27b84e7",
+              "https://cf.shopee.sg/file/303d8d7e8278548ee02620b46307c5b6"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100100,
+                "category_name": "Calças e Leggings"
+              },
+              {
+                "category_id": 100359,
+                "category_name": "Outros"
+              }
+            ],
+            "category_id": 100359,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Shorts",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/f2dcc9ccf2fb9522b5cc6faf09a0491f",
+              "https://cf.shopee.sg/file/b2d95f296267a998d7e3eb404f3ac036",
+              "https://cf.shopee.sg/file/517ff7df6c7bf11ba4e972a27c3ab495"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100101,
+                "category_name": "Shorts"
+              },
+              {
+                "category_id": 100360,
+                "category_name": "Shorts"
+              }
+            ],
+            "category_id": 100360,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Short saia",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/91613759be1d9ed95209030ea00b6cb9",
+              "https://cf.shopee.sg/file/14b447ac02a0b7c0d59527b97b01c57a",
+              "https://cf.shopee.sg/file/50d496e65b9cbec2e6e22b199727876a"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100101,
+                "category_name": "Shorts"
+              },
+              {
+                "category_id": 100361,
+                "category_name": "Short saia"
+              }
+            ],
+            "category_id": 100361,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Outros",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/04b4c187be5e3509ef24c21e811e46e4",
+              "https://cf.shopee.sg/file/ab223580bb2cc3f129783626eb92e0f2",
+              "https://cf.shopee.sg/file/259ec5cd42843e8a98af12fab16f05b9"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100101,
+                "category_name": "Shorts"
+              },
+              {
+                "category_id": 100362,
+                "category_name": "Outros"
+              }
+            ],
+            "category_id": 100362,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Saias",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/b395f15ce81b4a640d95a017f04e4d09",
+              "https://cf.shopee.sg/file/0ae3eb76664fc4113131e43bd4b2123b",
+              "https://cf.shopee.sg/file/13b9e82b560eb7f148bfa2d56e25ce72"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100102,
+                "category_name": "Saias"
+              }
+            ],
+            "category_id": 100102,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Jeans",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/4d26dd4eec770b4ba94f92c7c4804fbf",
+              "https://cf.shopee.sg/file/9b4c711499086da557d7b06752942875",
+              "https://cf.shopee.sg/file/cbe5435aab007273c9e9c5429242a8eb"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100103,
+                "category_name": "Jeans"
+              }
+            ],
+            "category_id": 100103,
+            "hl_category_name": ""
+          },
+          {
+            "category_name": "Vestidos",
+            "hl_category_id": "",
+            "toggle": true,
+            "mtime": 1774890037,
+            "images": [
+              "https://cf.shopee.sg/file/a62f3c1da58c3885f8c0c94ce465d10f",
+              "https://cf.shopee.sg/file/4b05e132ca515359a670ccf4b060bbe5",
+              "https://cf.shopee.sg/file/e73450441ce5b36ba08005abacf70cd9"
+            ],
+            "path": [
+              {
+                "category_id": 100017,
+                "category_name": "Roupas Femininas"
+              },
+              {
+                "category_id": 100104,
+                "category_name": "Vestidos"
+              }
+            ],
+            "category_id": 100104,
+            "hl_category_name": ""
+          }
+        ]
+      }
+    }
+  }
+]

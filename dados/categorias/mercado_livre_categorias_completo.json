@@ -1,0 +1,3106 @@
+[
+  {
+    "id": "MLB5672",
+    "nome": "Acessórios para Veículos",
+    "url": "https://www.mercadolivre.com.br/c/MLB5672",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB27195",
+    "nome": "Agro",
+    "url": "https://www.mercadolivre.com.br/c/MLB27195",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1403",
+    "nome": "Alimentos e Bebidas",
+    "url": "https://www.mercadolivre.com.br/c/MLB1403",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1071",
+    "nome": "Animais",
+    "url": "https://www.mercadolivre.com.br/c/MLB1071",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1367",
+    "nome": "Antiguidades e Coleções",
+    "url": "https://www.mercadolivre.com.br/c/MLB1367",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1368",
+    "nome": "Arte, Papelaria e Armarinho",
+    "url": "https://www.mercadolivre.com.br/c/MLB1368",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1384",
+    "nome": "Bebês",
+    "url": "https://www.mercadolivre.com.br/c/MLB1384",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1246",
+    "nome": "Beleza e Cuidado Pessoal",
+    "url": "https://www.mercadolivre.com.br/c/MLB1246",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1132",
+    "nome": "Brinquedos e Hobbies",
+    "url": "https://www.mercadolivre.com.br/c/MLB1132",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1430",
+    "nome": "Calçados, Roupas e Bolsas",
+    "url": "https://www.mercadolivre.com.br/c/MLB1430",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1039",
+    "nome": "Câmeras e Acessórios",
+    "url": "https://www.mercadolivre.com.br/c/MLB1039",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1743",
+    "nome": "Carros, Motos e Outros",
+    "url": "https://www.mercadolivre.com.br/c/MLB1743",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1574",
+    "nome": "Casa, Móveis e Decoração",
+    "url": "https://www.mercadolivre.com.br/c/MLB1574",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1051",
+    "nome": "Celulares e Telefones",
+    "url": "https://www.mercadolivre.com.br/c/MLB1051",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1500",
+    "nome": "Construção",
+    "url": "https://www.mercadolivre.com.br/c/MLB1500",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB5726",
+    "nome": "Eletrodomésticos",
+    "url": "https://www.mercadolivre.com.br/c/MLB5726",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1000",
+    "nome": "Eletrônicos, Áudio e Vídeo",
+    "url": "https://www.mercadolivre.com.br/c/MLB1000",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1276",
+    "nome": "Esportes e Fitness",
+    "url": "https://www.mercadolivre.com.br/c/MLB1276",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB263532",
+    "nome": "Ferramentas",
+    "url": "https://www.mercadolivre.com.br/c/MLB263532",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB12404",
+    "nome": "Festas e Lembrancinhas",
+    "url": "https://www.mercadolivre.com.br/c/MLB12404",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1144",
+    "nome": "Games",
+    "url": "https://www.mercadolivre.com.br/c/MLB1144",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1459",
+    "nome": "Imóveis",
+    "url": "https://www.mercadolivre.com.br/c/MLB1459",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1499",
+    "nome": "Indústria e Comércio",
+    "url": "https://www.mercadolivre.com.br/c/MLB1499",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1648",
+    "nome": "Informática",
+    "url": "https://www.mercadolivre.com.br/c/MLB1648",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB218519",
+    "nome": "Ingressos",
+    "url": "https://www.mercadolivre.com.br/c/MLB218519",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1182",
+    "nome": "Instrumentos Musicais",
+    "url": "https://www.mercadolivre.com.br/c/MLB1182",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB3937",
+    "nome": "Joias e Relógios",
+    "url": "https://www.mercadolivre.com.br/c/MLB3937",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1196",
+    "nome": "Livros, Revistas e Comics",
+    "url": "https://www.mercadolivre.com.br/c/MLB1196",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1168",
+    "nome": "Música, Filmes e Seriados",
+    "url": "https://www.mercadolivre.com.br/c/MLB1168",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB264586",
+    "nome": "Saúde",
+    "url": "https://www.mercadolivre.com.br/c/MLB264586",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1953",
+    "nome": "Serviços",
+    "url": "https://www.mercadolivre.com.br/c/MLB1953",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  },
+  {
+    "id": "MLB1540",
+    "nome": "Serviços de Vehículos",
+    "url": "https://www.mercadolivre.com.br/c/MLB1540",
+    "subcategorias": [
+      {
+        "id": "casa",
+        "nome": "Casa e Móveis",
+        "url": "https://www.mercadolivre.com.br/c/casa-moveis-e-decoracao#menu=categories"
+      },
+      {
+        "id": "eletrodomesticos",
+        "nome": "Eletrodomésticos",
+        "url": "https://www.mercadolivre.com.br/c/eletrodomesticos#menu=categories"
+      },
+      {
+        "id": "esportes",
+        "nome": "Esportes e Fitness",
+        "url": "https://www.mercadolivre.com.br/c/esportes-e-fitness#menu=categories"
+      },
+      {
+        "id": "ferramentas",
+        "nome": "Ferramentas",
+        "url": "https://www.mercadolivre.com.br/c/ferramentas#menu=categories"
+      },
+      {
+        "id": "construcao",
+        "nome": "Construção",
+        "url": "https://www.mercadolivre.com.br/c/construcao#menu=categories"
+      },
+      {
+        "id": "industria",
+        "nome": "Indústria e Comércio",
+        "url": "https://www.mercadolivre.com.br/c/industria-e-comercio#menu=categories"
+      },
+      {
+        "id": "animais",
+        "nome": "Pet Shop",
+        "url": "https://www.mercadolivre.com.br/c/animais#menu=categories"
+      },
+      {
+        "id": "saude",
+        "nome": "Saúde",
+        "url": "https://www.mercadolivre.com.br/c/saude#menu=categories"
+      },
+      {
+        "id": "acessorios",
+        "nome": "Acessórios para Veículos",
+        "url": "https://www.mercadolivre.com.br/c/acessorios-para-veiculos#menu=categories"
+      },
+      {
+        "id": "beleza",
+        "nome": "Beleza e Cuidado Pessoal",
+        "url": "https://www.mercadolivre.com.br/c/beleza-e-cuidado-pessoal#menu=categories"
+      },
+      {
+        "id": "calcados",
+        "nome": "Moda",
+        "url": "https://www.mercadolivre.com.br/c/calcados-roupas-e-bolsas#menu=categories"
+      },
+      {
+        "id": "bebes",
+        "nome": "Bebês",
+        "url": "https://www.mercadolivre.com.br/c/bebes#menu=categories"
+      },
+      {
+        "id": "brinquedos",
+        "nome": "Brinquedos",
+        "url": "https://www.mercadolivre.com.br/c/brinquedos-e-hobbies#menu=categories"
+      },
+      {
+        "id": "celulares",
+        "nome": "Celulares e Telefones",
+        "url": "https://www.mercadolivre.com.br/c/celulares-e-telefones#menu=categories"
+      },
+      {
+        "id": "informatica",
+        "nome": "Informática",
+        "url": "https://www.mercadolivre.com.br/c/informatica#menu=categories"
+      },
+      {
+        "id": "cameras",
+        "nome": "Câmeras e Acessórios",
+        "url": "https://www.mercadolivre.com.br/c/cameras-e-acessorios#menu=categories"
+      },
+      {
+        "id": "eletronicos",
+        "nome": "Eletrônicos, Áudio e Vídeo",
+        "url": "https://www.mercadolivre.com.br/c/eletronicos-audio-e-video#menu=categories"
+      },
+      {
+        "id": "games",
+        "nome": "Games",
+        "url": "https://www.mercadolivre.com.br/c/games#menu=categories"
+      }
+    ]
+  }
+]

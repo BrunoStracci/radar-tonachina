@@ -1,0 +1,202 @@
+Roupas Femininas
+  - Vestidos
+  - Blusas
+  - Saias
+  - Shorts
+  - Jeans
+  - Calças e Leggings
+  - Conjuntos
+  - Lingerie
+  - Pijamas
+  - Macacões
+  - Jaquetas
+  - Moletons
+  - Roupas de Maternidade
+  - Meias
+
+Sapatos Femininos
+  - Tênis
+  - Botas
+  - Saltos
+  - Sandálias
+  - Sapatos
+  - Plataformas
+
+Celulares e Dispositivos
+  - Celulares
+  - Tablets
+  - Acessórios
+  - Smartwatches
+  - Walkie Talkies
+
+Acessórios para Veículos
+  - Pneus e Rodas
+  - Acessórios Internos
+  - Acessórios Externos
+  - Peças de Reposição
+  - Ferramentas
+  - Som Automotivo
+
+Bolsas Femininas
+  - Bolsas de Ombro
+  - Mochilas
+  - Carteiras
+  - Pochetes
+  - Malas
+
+Alimentos e Bebidas
+  - Bebidas
+  - Lanches
+  - Padaria
+  - Mercearia
+  - Congelados
+
+Shopee Doações
+
+Casa e Construção
+  - Decoração
+  - Cozinha
+  - Móveis
+  - Banheiros
+  - Iluminação
+  - Jardinagem
+  - Ferramentas
+
+Sapatos Masculinos
+  - Tênis
+  - Botas
+  - Sandálias
+  - Mocassins
+  - Oxfords
+
+Esportes e Lazer
+  - Equipamentos
+  - Roupas Esportivas
+  - Calçados
+  - Acessórios
+  - Ciclismo
+  - Futebol
+  - Fitness
+
+Saúde
+  - Suplementos
+  - Cuidados Pessoais
+  - Bem-Estar
+  - Suprimentos Médicos
+
+Bolsas Masculinas
+  - Mochilas
+  - Carteiras
+  - Pochetes
+  - Pastas
+  - Bolsas de Ombro
+
+Jogos e Consoles
+  - Consoles
+  - Acessórios
+  - Jogos
+
+Roupas Plus Size
+
+Moda Infantil
+  - Roupas de Meninas
+  - Roupas de Meninos
+  - Calçados
+  - Acessórios
+
+Eletrodomésticos
+  - Cozinha
+  - Limpeza
+  - Cuidado Pessoal
+  - TVs
+  - Áudio
+
+Motocicletas
+
+Animais Domésticos
+  - Ração
+  - Cuidados
+  - Acessórios
+  - Roupas
+  - Brinquedos
+
+Câmeras e Drones
+  - Câmeras
+  - Drones
+  - Lentes
+  - Acessórios
+
+Beleza
+  - Maquiagem
+  - Cuidados com Cabelo
+  - Perfumes
+  - Cuidados com a Pele
+  - Unhas
+
+Acessórios de Moda
+  - Óculos
+  - Joias
+  - Relógios
+  - Cintos
+  - Bonés
+
+Brinquedos e Hobbies
+  - Brinquedos
+  - Jogos
+  - Instrumentos Musicais
+  - Colecionáveis
+
+Áudio
+  - Fones
+  - Caixas de Som
+  - Microfones
+  - Amplificadores
+
+Papelaria
+  - Cadernos
+  - Escrita
+  - Material Escolar
+  - Arte
+
+Viagens e Bagagens
+  - Malas
+  - Mochilas
+  - Acessórios
+
+Roupas Masculinas
+  - Camisetas
+  - Calças
+  - Jaquetas
+  - Camisas
+  - Bermudas
+  - Meias
+
+Relógios
+  - Relógios Masculinos
+  - Relógios Femininos
+  - Acessórios
+
+Automóveis
+  - Acessórios
+  - Peças
+  - Ferramentas
+
+Mãe e Bebê
+  - Fraldas
+  - Roupas
+  - Brinquedos
+  - Alimentação
+  - Cuidados
+
+Computadores e Acessórios
+  - Notebooks
+  - PCs
+  - Periféricos
+  - Componentes
+  - Monitores
+
+Livros e Revistas
+  - Livros
+  - Revistas
+  - E-books
+
