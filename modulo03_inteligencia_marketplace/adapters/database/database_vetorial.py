@@ -40,14 +40,12 @@ class DatabaseVetorial:
         self.caminho_db = caminho_db
         caminho_db.mkdir(parents=True, exist_ok=True)
         
-        # Inicializa ChromaDB com persistência e otimizações
+        # Inicializa ChromaDB com persistência (nova API)
         self.client = chromadb.PersistentClient(
             path=str(caminho_db),
             settings=Settings(
                 anonymized_telemetry=False,
-                allow_reset=True,
-                chroma_db_impl="duckdb+parquet",  # ✅ Mais rápido
-                persist_directory=str(caminho_db)
+                allow_reset=True
             )
         )
         

@@ -213,16 +213,75 @@ async def login(username: str = Query(...), password: str = Query(...)):
 
 @app.get("/health")
 async def health_check():
-    """Health check"""
-    return {
+    """
+    Health check detalhado
+    
+    Verifica status de todos os componentes críticos
+    """
+    from modulo03_inteligencia_marketplace.adapters.database.simple_auth import get_simple_auth
+    
+    status = {
         "status": "healthy",
         "timestamp": datetime.now().isoformat(),
-        "componentes": {
-            "pipeline": pipeline is not None,
-            "cache": cache_embeddings is not None,
-            "database_vetorial": query_optimizer is not None
-        }
+        "version": "1.0.0",
+        "ambiente": settings.ENVIRONMENT,
+        "componentes": {}
     }
+    
+    # 1. Pipeline
+    try:
+        status["componentes"]["pipeline"] = {
+            "status": "ok" if pipeline is not None else "não inicializado",
+            "produtos_carregados": len(pipeline.consolidador.produtos_unificados) if pipeline else 0
+        }
+    except Exception as e:
+        status["componentes"]["pipeline"] = {"status": "erro", "detalhes": str(e)}
+    
+    # 2. Cache
+    try:
+        status["componentes"]["cache"] = {
+            "status": "ok" if cache_embeddings is not None else "não inicializado",
+            "hits": cache_embeddings.cache_hits if cache_embeddings else 0,
+            "misses": cache_embeddings.cache_misses if cache_embeddings else 0
+        }
+    except Exception as e:
+        status["componentes"]["cache"] = {"status": "erro", "detalhes": str(e)}
+    
+    # 3. Database Vetorial
+    try:
+        if pipeline and pipeline.db_vetorial:
+            db_stats = pipeline.db_vetorial.obter_estatisticas()
+            status["componentes"]["database_vetorial"] = {
+                "status": "ok",
+                "total_produtos": db_stats.get("total_produtos_texto", 0)
+            }
+        else:
+            status["componentes"]["database_vetorial"] = {"status": "não inicializado"}
+    except Exception as e:
+        status["componentes"]["database_vetorial"] = {"status": "erro", "detalhes": str(e)}
+    
+    # 4. Auth
+    try:
+        auth = get_simple_auth()
+        auth_stats = auth.get_stats()
+        status["componentes"]["auth"] = {
+            "status": "ok",
+            "needs_password_change": auth_stats.get("needs_password_change", False),
+            "created_at": auth_stats.get("created_at")
+        }
+    except Exception as e:
+        status["componentes"]["auth"] = {"status": "erro", "detalhes": str(e)}
+    
+    # Determina status global
+    componentes_ok = all(
+        comp.get("status") == "ok" 
+        for comp in status["componentes"].values()
+    )
+    
+    if not componentes_ok:
+        status["status"] = "degraded"
+    
+    return status
 
 
 @app.post("/consolidar")
@@ -541,6 +600,25 @@ async def limpar_cache_antigo(dias: int = Query(30, ge=1, le=365)):
         "linhas_removidas": linhas_removidas,
         "dias_inatividade": dias
     }
+
+
+@app.get("/healthcheck")
+async def healthcheck():
+    """Verifica a saúde do sistema"""
+    if not pipeline or not query_optimizer or not cache_embeddings:
+        return {"status": "erro", "mensagem": "Sistema não inicializado"}
+    
+    try:
+        # Verifica a conexão com o banco de dados
+        pipeline.db_vetorial.testar_conexao()
+        
+        # Verifica a integridade do cache
+        cache_embeddings.testar_integridade()
+        
+        return {"status": "ok"}
+    
+    except Exception as e:
+        return {"status": "erro", "mensagem": str(e)}
 
 
 # ==================== EXECUÇÃO ====================

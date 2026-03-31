@@ -1,30 +1,36 @@
 """
-Sistema de Autenticação JWT para API
+Sistema de Autenticação JWT - SIMPLES (Single User)
 
-Funcionalidades:
-- Geração e validação de tokens JWT
-- Middleware de autenticação
-- Sistema de roles (admin, user, readonly)
-- Refresh tokens
+Para uso pessoal:
+- 1 usuário (admin)
+- Senha segura (hash + salt)
+- Persistência em JSON
 """
 
 from datetime import datetime, timedelta
 from typing import Optional, Dict, Any
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 from pydantic import BaseModel
 import secrets
+import logging
 
-# Configuração (mover para .env depois)
-SECRET_KEY = secrets.token_urlsafe(32)  # Gerar novo em produção
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
-REFRESH_TOKEN_EXPIRE_DAYS = 7
+from modulo03_inteligencia_marketplace.adapters.database.simple_auth import get_simple_auth, SimpleAuth
+from modulo03_inteligencia_marketplace.config.config import settings
 
-# Password hashing
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+logger = logging.getLogger(__name__)
+
+# Configuração do JWT
+SECRET_KEY = getattr(settings, 'SECRET_KEY', None)
+if not SECRET_KEY or SECRET_KEY == "CHANGE_THIS_IN_PRODUCTION":
+    SECRET_KEY = secrets.token_urlsafe(32)
+    logger.warning("SECRET_KEY gerado automaticamente (reinicia ao reiniciar servidor)")
+    logger.warning("Configure SECRET_KEY no .env para persistência!")
+
+ALGORITHM = getattr(settings, 'ALGORITHM', "HS256")
+ACCESS_TOKEN_EXPIRE_MINUTES = getattr(settings, 'ACCESS_TOKEN_EXPIRE_MINUTES', 30)
+REFRESH_TOKEN_EXPIRE_DAYS = getattr(settings, 'REFRESH_TOKEN_EXPIRE_DAYS', 7)
 
 # Security scheme
 security = HTTPBearer()
@@ -39,72 +45,59 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     """Dados extraídos do token"""
-    username: Optional[str] = None
-    role: Optional[str] = None
+    username: str = "admin"
     exp: Optional[datetime] = None
 
 
 class User(BaseModel):
-    """Modelo de usuário"""
-    username: str
-    role: str = "user"  # admin, user, readonly
+    """Modelo de usuário (simplificado - sempre admin)"""
+    username: str = "admin"
+    role: str = "admin"
     disabled: bool = False
 
 
-class UserInDB(User):
-    """Usuário com senha hash"""
-    hashed_password: str
+def verify_password(plain_password: str) -> bool:
+    """Verifica senha contra auth persistente"""
+    auth = get_simple_auth()
+    return auth.verify_password(plain_password)
 
 
-# Database simulado (mover para SQLite/PostgreSQL depois)
-fake_users_db = {
-    "admin": {
-        "username": "admin",
-        "hashed_password": pwd_context.hash("admin123"),  # MUDAR EM PRODUÇÃO
-        "role": "admin",
-        "disabled": False,
-    },
-    "user": {
-        "username": "user",
-        "hashed_password": pwd_context.hash("user123"),
-        "role": "user",
-        "disabled": False,
-    },
-    "readonly": {
-        "username": "readonly",
-        "hashed_password": pwd_context.hash("readonly123"),
-        "role": "readonly",
-        "disabled": False,
-    }
-}
+def change_user_password(old_password: str, new_password: str) -> bool:
+    """Altera senha do usuário"""
+    auth = get_simple_auth()
+    try:
+        return auth.change_password(old_password, new_password)
+    except ValueError as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(e)
+        )
 
 
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verifica senha"""
-    return pwd_context.verify(plain_password, hashed_password)
+def needs_password_change() -> bool:
+    """Verifica se precisa trocar senha padrão"""
+    auth = get_simple_auth()
+    return auth.needs_password_change()
 
 
-def get_password_hash(password: str) -> str:
-    """Gera hash de senha"""
-    return pwd_context.hash(password)
-
-
-def get_user(username: str) -> Optional[UserInDB]:
-    """Busca usuário no database"""
-    if username in fake_users_db:
-        user_dict = fake_users_db[username]
-        return UserInDB(**user_dict)
+def authenticate_user(username: str, password: str) -> Optional[User]:
+    """
+    Autentica usuário
+    
+    Args:
+        username: Sempre "admin" (single user)
+        password: Senha em texto plano
+    
+    Returns:
+        User se autenticado, None caso contrário
+    """
+    if username != "admin":
+        return None
+    
+    if verify_password(password):
+        return User(username="admin", role="admin", disabled=False)
+    
     return None
-
-
-def authenticate_user(username: str, password: str) -> Optional[UserInDB]:
-    """Autentica usuário"""
-    user = get_user(username)
-    if not user:
-        return None
-    if not verify_password(password, user.hashed_password):
-        return None
-    return user
 
 
 def create_access_token(data: Dict[str, Any], expires_delta: Optional[timedelta] = None) -> str:
@@ -162,21 +155,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     token = credentials.credentials
     token_data = decode_token(token)
     
-    user = get_user(username=token_data.username)
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Usuário não encontrado",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    
-    if user.disabled:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Usuário desativado"
-        )
-    
-    return User(username=user.username, role=user.role, disabled=user.disabled)
+    return User(username="admin", role="admin", disabled=False)
 
 
 async def get_current_active_user(current_user: User = Depends(get_current_user)) -> User:
@@ -184,29 +163,3 @@ async def get_current_active_user(current_user: User = Depends(get_current_user)
     if current_user.disabled:
         raise HTTPException(status_code=400, detail="Usuário inativo")
     return current_user
-
-
-def require_role(required_role: str):
-    """Decorator para exigir role específica"""
-    async def role_checker(current_user: User = Depends(get_current_user)) -> User:
-        # Hierarquia: admin > user > readonly
-        roles_hierarchy = {"admin": 3, "user": 2, "readonly": 1}
-        
-        user_level = roles_hierarchy.get(current_user.role, 0)
-        required_level = roles_hierarchy.get(required_role, 0)
-        
-        if user_level < required_level:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"Permissão insuficiente. Requer role: {required_role}"
-            )
-        
-        return current_user
-    
-    return role_checker
-
-
-# Aliases para facilitar uso
-require_admin = require_role("admin")
-require_user = require_role("user")
-require_readonly = require_role("readonly")

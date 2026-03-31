@@ -29,6 +29,10 @@ from modulo03_inteligencia_marketplace.core.produto_unificado import (
     ProdutoUnificado,
     CategorizacaoML
 )
+from modulo03_inteligencia_marketplace.services.model_manager import (
+    model_manager,
+    CategoryEmbeddingsCache
+)
 
 
 class ModeloSentenceTransformer:
@@ -206,32 +210,86 @@ class CategorizadorML:
             caminho_categorias_ml: JSON com categorias Mercado Livre
             usar_clip: Se True, usa CLIP para imagens (requer GPU/CPU potente)
         """
-        # Modelos
-        self.modelo_texto = ModeloSentenceTransformer()
-        self.modelo_clip = ModeloCLIP() if usar_clip else None
+        # Modelos (lazy/cache via singleton)
+        self.modelo_texto = None
+        self.modelo_clip = None
+        self.usar_clip = usar_clip
         self.gerador_puf = GeradorMyPUF()
+
+        # Cache persistente dos embeddings de categorias
+        self.cache_categorias = CategoryEmbeddingsCache(
+            cache_path=ROOT_DIR / "dados" / "cache" / "categorias_embeddings_ml.pkl"
+        )
         
         # Carrega categorias
         self.categorias_shopee = self._carregar_categorias(caminho_categorias_shopee)
         self.categorias_ml = self._carregar_categorias(caminho_categorias_ml)
         
-        # Pré-computa embeddings de categorias
-        self.embeddings_shopee = self._precomputar_embeddings_categorias(
-            self.categorias_shopee, "shopee"
-        )
-        self.embeddings_ml = self._precomputar_embeddings_categorias(
-            self.categorias_ml, "ml"
-        )
+        # Pré-computa/carrega embeddings de categorias
+        cache = self.cache_categorias.load()
+        if cache and cache.get("shopee") is not None and cache.get("ml") is not None:
+            self.embeddings_shopee = cache["shopee"]
+            self.embeddings_ml = cache["ml"]
+        else:
+            self.embeddings_shopee = self._precomputar_embeddings_categorias(
+                self.categorias_shopee, "shopee"
+            )
+            self.embeddings_ml = self._precomputar_embeddings_categorias(
+                self.categorias_ml, "ml"
+            )
+            self.cache_categorias.save({
+                "shopee": self.embeddings_shopee,
+                "ml": self.embeddings_ml,
+            })
+
+    def _obter_modelo_texto(self):
+        """Obtém o modelo de texto com lazy loading e cache global."""
+        if self.modelo_texto is None:
+            self.modelo_texto = model_manager.get_sentence_transformer()
+        return self.modelo_texto
+
+    def _obter_modelo_clip(self):
+        """Obtém o modelo CLIP com lazy loading."""
+        if not self.usar_clip:
+            return None
+        if self.modelo_clip is None:
+            self.modelo_clip = ModeloCLIP()
+        return self.modelo_clip
     
     def _carregar_categorias(self, caminho: Path) -> List[Dict[str, Any]]:
-        """Carrega categorias de arquivo JSON e expande subcategorias se necessario"""
+        """Carrega categorias de arquivo JSON e expande/normaliza formato"""
         with open(caminho, 'r', encoding='utf-8') as f:
             dados = json.load(f)
         
+        # Se for dicionário (formato ML com chaves MLBxxx), converte para lista
+        if isinstance(dados, dict):
+            categorias_lista = []
+            for cat_id, cat_data in dados.items():
+                if isinstance(cat_data, dict):
+                    # Normaliza para formato padrão
+                    cat_normalizada = {
+                        'id': cat_data.get('id', cat_id),
+                        'nome': cat_data.get('name', ''),
+                        'url': cat_data.get('permalink', '')
+                    }
+                    # Adiciona path_from_root como hierarquia se disponível
+                    if 'path_from_root' in cat_data and isinstance(cat_data['path_from_root'], list):
+                        path_names = [p.get('name', '') for p in cat_data['path_from_root'] if isinstance(p, dict)]
+                        if path_names:
+                            cat_normalizada['hierarquia'] = ' | '.join(path_names)
+                    categorias_lista.append(cat_normalizada)
+            return categorias_lista
+        
+        # Se for lista, processa como antes
+        if not isinstance(dados, list) or len(dados) == 0:
+            return []
+        
         # Se categorias tem subcategorias aninhadas, expande
-        if dados and isinstance(dados[0], dict) and 'subcategorias' in dados[0]:
+        if isinstance(dados[0], dict) and 'subcategorias' in dados[0]:
             categorias_expandidas = []
             for cat in dados:
+                if not isinstance(cat, dict):
+                    continue
                 # Adiciona categoria principal
                 cat_principal = {
                     'id': cat.get('id', ''),
@@ -279,7 +337,7 @@ class CategorizadorML:
                 texto_cat = cat['categoria_final_nome']
                 cat_id = str(cat['categoria_final_id'])
             elif 'nome' in cat:
-                # Formato esperado original: nome, id
+                # Formato normalizado: nome, id
                 texto_cat = cat['nome']
                 cat_id = str(cat['id'])
             else:
@@ -288,7 +346,11 @@ class CategorizadorML:
                 texto_cat = str(valores[0]) if valores else ""
                 cat_id = str(valores[1]) if len(valores) > 1 else str(i)
             
-            # Adiciona hierarquia se disponivel
+            # Adiciona hierarquia se disponível (formato ML)
+            if 'hierarquia' in cat and cat['hierarquia']:
+                texto_cat = f"{cat['hierarquia']} | {texto_cat}"
+            
+            # Adiciona hierarquia tradicional se disponível
             partes = [texto_cat]
             if 'categoria' in cat and cat['categoria'] != texto_cat:
                 partes.insert(0, cat['categoria'])
@@ -308,10 +370,10 @@ class CategorizadorML:
             print(f"AVISO: Nenhum texto valido para {marketplace}")
             return {}
         
-        print(f"Gerando embeddings para {len(textos)} categorias em batches de 100...")
+        print(f"Gerando embeddings para {len(textos)} categorias em batches de 256...")
         
         # Processa em batches menores para evitar timeout/memoria
-        batch_size = 100
+        batch_size = 256
         embeddings_list = []
         
         for i in range(0, len(textos), batch_size):
@@ -321,7 +383,11 @@ class CategorizadorML:
             
             try:
                 print(f"  Batch {batch_num}/{total_batches} ({len(batch_textos)} categorias)...")
-                batch_embeddings = self.modelo_texto.gerar_embeddings_batch(batch_textos)
+                batch_embeddings = self._obter_modelo_texto().encode(
+                    batch_textos,
+                    convert_to_numpy=True,
+                    show_progress_bar=False
+                )
                 embeddings_list.append(batch_embeddings)
             except Exception as e:
                 print(f"  ERRO no batch {batch_num}: {e}")
@@ -329,7 +395,7 @@ class CategorizadorML:
                 print(f"  Tentando processar individualmente...")
                 for j, texto in enumerate(batch_textos):
                     try:
-                        emb = self.modelo_texto.gerar_embedding(texto)
+                        emb = self._obter_modelo_texto().encode(texto, convert_to_numpy=True)
                         embeddings_list.append(np.array([emb]))
                     except Exception as e2:
                         print(f"    ERRO na categoria {i+j}: {e2}")
@@ -366,14 +432,16 @@ class CategorizadorML:
         """
         # Gera embedding do texto do produto
         texto_produto = produto.texto_para_embedding()
-        embedding_produto = self.modelo_texto.gerar_embedding(texto_produto)
+        embedding_produto = self._obter_modelo_texto().encode(texto_produto, convert_to_numpy=True)
         
         # Gera embedding da imagem (se disponível e solicitado)
         embedding_imagem = None
-        if usar_imagem and self.modelo_clip and produto.imagens.imagem_principal:
-            embedding_imagem = self.modelo_clip.gerar_embedding_imagem(
-                produto.imagens.imagem_principal
-            )
+        if usar_imagem and produto.imagens.imagem_principal:
+            modelo_clip = self._obter_modelo_clip()
+            if modelo_clip:
+                embedding_imagem = modelo_clip.gerar_embedding_imagem(
+                    produto.imagens.imagem_principal
+                )
         
         # Gera MyPUF
         puf = self.gerador_puf.gerar_puf(produto)
@@ -462,8 +530,13 @@ class CategorizadorML:
         Returns:
             Lista de dicionários com {id, nome, score, subcategorias}
         """
-        similaridades = []
-        
+        if not categorias or not embeddings_categorias:
+            return []
+
+        ids_validos = []
+        embeddings_validos = []
+        metadados = []
+
         for cat in categorias:
             # Pula se nao for um dicionario
             if not isinstance(cat, dict):
@@ -478,33 +551,46 @@ class CategorizadorML:
                 cat_nome = cat.get('nome', '')
             else:
                 continue
-            
-            if cat_id not in embeddings_categorias:
+
+            embedding_cat = embeddings_categorias.get(cat_id)
+            if embedding_cat is None:
                 continue
-            
-            embedding_cat = embeddings_categorias[cat_id]
-            score = self.modelo_texto.calcular_similaridade(
-                embedding_produto,
-                embedding_cat
-            )
-            
+
             # Monta lista de subcategorias se disponíveis
             subs = []
             if 'subcategoria' in cat and cat['subcategoria']:
                 subs.append({'nome': cat['subcategoria'], 'id': cat.get('subcategoria_id', '')})
-            
-            similaridades.append({
+
+            ids_validos.append(cat_id)
+            embeddings_validos.append(embedding_cat)
+            metadados.append({
                 'id': cat_id,
                 'nome': cat_nome,
-                'score': round(score, 2),
                 'url': cat.get('url', ''),
                 'subcategorias': subs
             })
-        
-        # Ordena por score (maior primeiro)
-        similaridades.sort(key=lambda x: x['score'], reverse=True)
-        
-        return similaridades[:top_k]
+
+        if not embeddings_validos:
+            return []
+
+        from sklearn.metrics.pairwise import cosine_similarity
+        matriz_embeddings = np.vstack(embeddings_validos)
+        similaridades_scores = cosine_similarity([embedding_produto], matriz_embeddings)[0] * 100
+
+        top_indices = np.argsort(similaridades_scores)[-top_k:][::-1]
+        similaridades = []
+
+        for idx in top_indices:
+            item = metadados[idx]
+            similaridades.append({
+                'id': item['id'],
+                'nome': item['nome'],
+                'score': round(float(similaridades_scores[idx]), 2),
+                'url': item['url'],
+                'subcategorias': item['subcategorias']
+            })
+
+        return similaridades
     
     def categorizar_lote(self, 
                         produtos: List[ProdutoUnificado],

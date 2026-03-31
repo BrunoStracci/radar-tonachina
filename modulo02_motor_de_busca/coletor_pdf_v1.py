@@ -189,6 +189,10 @@ class PDFCacheStore:
         ).fetchone()
         return row is not None
 
+    def limpar_fornecedor(self, fornecedor: str) -> None:
+        self.conn.execute("DELETE FROM produtos WHERE fornecedor = ?", (fornecedor,))
+        self.conn.commit()
+
     def iter_records(self, fornecedor: str = None) -> Iterable[ProdutoPDF]:
         query = "SELECT * FROM produtos"
         params: tuple = ()
@@ -401,9 +405,88 @@ def _pagina_para_imagem(doc, num_pagina: int, dpi: int) -> Optional[bytes]:
         return None
 
 
+def _extrair_urls_imagem_produtos(
+    img_bytes: bytes,
+    page_dict: Dict,
+    pdf_path: Path,
+    num_pagina: int,
+    dpi: int,
+) -> List[str]:
+    """Recorta as imagens dos produtos na página e gera URLs locais por produto.
+
+    Quando a página não tiver blocos de imagem confiáveis, gera uma URL da página inteira
+    como fallback para não deixar o campo vazio.
+    """
+    try:
+        from PIL import Image
+
+        base_dir = ROOT_DIR / "dados" / "imagens_pdf" / pdf_path.stem
+        base_dir.mkdir(parents=True, exist_ok=True)
+
+        imagem = Image.open(io.BytesIO(img_bytes))
+        largura_img, altura_img = imagem.size
+        if largura_img <= 0 or altura_img <= 0:
+            return []
+
+        escala = dpi / 72.0
+        blocos = []
+        for bloco in page_dict.get("blocks", []):
+            if bloco.get("type") != 1:
+                continue
+            bbox = bloco.get("bbox") or []
+            if len(bbox) != 4:
+                continue
+            x0, y0, x1, y1 = bbox
+            largura = float(x1) - float(x0)
+            altura = float(y1) - float(y0)
+            if largura < 45 or altura < 45:
+                continue
+            if (largura * altura) < 6000:
+                continue
+            blocos.append((float(y0), float(x0), (float(x0), float(y0), float(x1), float(y1))))
+
+        urls: List[str] = []
+
+        if not blocos:
+            arquivo = base_dir / f"p{num_pagina:03d}_page.png"
+            if not arquivo.exists():
+                imagem.save(arquivo)
+            return [arquivo.as_uri()]
+
+        blocos.sort(key=lambda item: (item[0], item[1]))
+        for idx, (_, _, bbox) in enumerate(blocos, start=1):
+            x0, y0, x1, y1 = bbox
+            left = max(0, int(x0 * escala) - 3)
+            top = max(0, int(y0 * escala) - 3)
+            right = min(largura_img, int(x1 * escala) + 3)
+            bottom = min(altura_img, int(y1 * escala) + 3)
+            if right <= left or bottom <= top:
+                continue
+
+            crop = imagem.crop((left, top, right, bottom))
+            if crop.width < 30 or crop.height < 30:
+                continue
+
+            arquivo = base_dir / f"p{num_pagina:03d}_img{idx:02d}.png"
+            crop.save(arquivo)
+            urls.append(arquivo.as_uri())
+
+        if not urls:
+            arquivo = base_dir / f"p{num_pagina:03d}_page.png"
+            if not arquivo.exists():
+                imagem.save(arquivo)
+            return [arquivo.as_uri()]
+
+        return urls
+
+    except Exception as e:
+        log.warning(f"[Camada2] Erro ao extrair imagens p.{num_pagina}: {e}")
+        return []
+
+
 def _camada2_vision_api(
     img_bytes: bytes, num_pagina: int, pdf_path: Path,
-    fornecedor: str, api_key: str
+    fornecedor: str, api_key: str, urls_imagem: Optional[List[str]] = None
 ) -> List[ProdutoPDF]:
     """Envia página como imagem para Gemini Flash e parseia JSON de volta."""
     if not _GENAI_OK:
@@ -453,6 +536,12 @@ def _camada2_vision_api(
         produtos: List[ProdutoPDF] = []
         for idx, item in enumerate(dados):
             confianca = float(item.get("confianca", 0.8))
+            url_imagem = ""
+            if urls_imagem:
+                if idx < len(urls_imagem):
+                    url_imagem = urls_imagem[idx]
+                else:
+                    url_imagem = urls_imagem[-1]
             p = ProdutoPDF(
                 fornecedor=fornecedor,
                 codigo_produto=str(item.get("codigo_fabricante") or "").strip(),
@@ -461,6 +550,7 @@ def _camada2_vision_api(
                 valor_unitario=float(item.get("preco_unitario") or 0),
                 valor_caixa=float(item.get("preco_caixa") or 0),
                 qtd_minima=int(item.get("qtd_minima") or 1),
+                url_imagem=url_imagem,
                 pagina_origem=num_pagina,
                 metodo_extracao="vision_api",
                 confianca=confianca,
@@ -569,14 +659,19 @@ class CatalogoPDFColetor:
         self.api_key = api_key or os.environ.get("GOOGLE_API_KEY", "")
         self.cache = cache or PDFCacheStore()
         self.pular_em_cache = pular_paginas_em_cache
+        self._pdf_path: Optional[Path] = None
 
     def processar_pdf(self, pdf_path: Path) -> List[ProdutoPDF]:
         """Processa PDF completo usando workers paralelos."""
         pdf_path = Path(pdf_path)
+        self._pdf_path = pdf_path
         if not pdf_path.exists():
             raise FileNotFoundError(f"PDF não encontrado: {pdf_path}")
         if not _FITZ_OK:
             raise ImportError("pymupdf não instalado. Execute: pip install pymupdf")
+
+        if not self.pular_em_cache:
+            self.cache.limpar_fornecedor(self.fornecedor)
 
         # Inicializa modelo Gemini uma vez antes de paralelizar
         if self.api_key:
@@ -610,12 +705,17 @@ class CatalogoPDFColetor:
         def _processar_num(num: int) -> List[ProdutoPDF]:
             try:
                 thread_doc = fitz.open(str(pdf_path))
+                page = thread_doc[num]
+                page_dict = page.get_text("dict")
                 img = _pagina_para_imagem(thread_doc, num, regras_pdf.PAGINA_DPI)
+                urls_imagem = _extrair_urls_imagem_produtos(
+                    img, page_dict, pdf_path, num + 1, regras_pdf.PAGINA_DPI
+                ) if img else []
                 thread_doc.close()
             except Exception as e:
                 log.warning(f"[PDF] Render erro p.{num + 1}: {e}")
                 return []
-            return self._processar_pagina_img(img, num, pdf_path)
+            return self._processar_pagina_img(img, num, pdf_path, urls_imagem)
 
         workers = min(regras_pdf.WORKERS_PARALELOS, max(1, len(paginas_a_processar)))
         with ThreadPoolExecutor(max_workers=workers) as executor:
@@ -645,13 +745,13 @@ class CatalogoPDFColetor:
         return todos_produtos
 
     def _processar_pagina_img(
-        self, img_bytes: Optional[bytes], num_pagina: int, pdf_path: Path
+        self, img_bytes: Optional[bytes], num_pagina: int, pdf_path: Path, urls_imagem: Optional[List[str]] = None
     ) -> List[ProdutoPDF]:
         """Processa página já renderizada como imagem via Vision API."""
         if not img_bytes or not self.api_key:
             return []
         return _camada2_vision_api(
-            img_bytes, num_pagina + 1, pdf_path, self.fornecedor, self.api_key
+            img_bytes, num_pagina + 1, pdf_path, self.fornecedor, self.api_key, urls_imagem
         )
 
     def exportar_csv(self, caminho: Path = None, fornecedor: str = None) -> Path:
