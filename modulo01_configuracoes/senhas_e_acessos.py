@@ -31,6 +31,10 @@ class Senhas:
     ZEIN_USER = os.getenv("ZEIN_USER")
     ZEIN_PASS = os.getenv("ZEIN_PASS")
 
+    # --- UTIMIX ---
+    UTIMIX_USER = os.getenv("UTIMIX_USER", "tonachina.marketplaces@gmail.com")
+    UTIMIX_PASS = os.getenv("UTIMIX_PASS", "Restrito#66")
+
     # --- TINY ERP ---
     TINY_API_TOKEN = os.getenv("TINY_API_TOKEN")
     TINY_INTEGRADOR_ID = os.getenv("TINY_INTEGRADOR_ID", "10324")

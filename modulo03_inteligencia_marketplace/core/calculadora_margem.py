@@ -20,18 +20,11 @@ class CalculadoraMargem:
     Fonte única de verdade: modulo01_configuracoes/taxas_e_limites_*.py
     """
 
-    # --- Shopee (lido do arquivo oficial) ---
-    TAXAS_SHOPEE = {
-        "comissao": regras_shopee.COMISSAO_PADRAO_PCT,                      # 14%
-        "comissao_frete_gratis": regras_shopee.COMISSAO_FRETE_GRATIS_PCT,   # 20%
-        "adicional_campanha": regras_shopee.ADICIONAL_CAMPANHA_DESTAQUE_PCT, # 2,5%
-        "taxa_fixa": regras_shopee.TAXA_FIXA_CPF,                           # R$ 7,00 (CPF baixo vol)
-        "taxa_fixa_cpf_alto_volume": regras_shopee.TAXA_FIXA_CPF_ALTO_VOLUME, # R$ 4,00 (CPF ≥450)
-        "taxa_fixa_cnpj": regras_shopee.TAXA_FIXA_CNPJ,                     # R$ 5,00 (CNPJ)
-        "comissao_limite_maximo": regras_shopee.COMISSAO_LIMITE_MAXIMO_VALOR, # R$ 100,00
-    }
-
-    REGRA_PROTECAO_TAXA_FIXA = regras_shopee.TAXA_FIXA_LIMITE_PROTECAO_PCT  # 50%
+    # --- Shopee: taxas por faixa de preço (vigência 01/03/2026) ---
+    # Estrutura completa em: modulo01_configuracoes/taxas_e_limites_shopee_2026.py
+    # Uso: regras_shopee.obter_faixa(preco) → (comissao_pct, tarifa_fixa)
+    ADICIONAL_CAMPANHA_PCT = regras_shopee.ADICIONAL_CAMPANHA_DESTAQUE_PCT  # 2,5%
+    CPF_ALTO_VOLUME_ADICIONAL = regras_shopee.CPF_ALTO_VOLUME_ADICIONAL_FIXO  # +R$3
 
     # --- Mercado Livre (lido do arquivo oficial) ---
     TAXAS_MERCADO_LIVRE = {
@@ -62,73 +55,62 @@ class CalculadoraMargem:
         self.marketplace = marketplace.lower()
         self.tipo_vendedor = tipo_vendedor.lower()
     
-    def obter_taxas_marketplace(self, frete_gratis: bool = False) -> Dict[str, float]:
+    def obter_taxas_marketplace(self, preco_venda: float = 0.0) -> Dict[str, float]:
         """
-        Retorna taxas PERCENTUAIS do marketplace (não inclui taxa fixa em R$).
+        Retorna taxas PERCENTUAIS do marketplace (não inclui tarifa fixa em R$).
+        Para Shopee, a comissão depende da faixa de preço (sistema vigente desde 01/03/2026).
 
         Args:
-            frete_gratis: Se True, usa comissão do Programa Frete Grátis Shopee (20%)
+            preco_venda: Preço de venda (obrigatório para Shopee, determina a faixa)
         """
         if self.marketplace == "shopee":
-            chave_comissao = "comissao_frete_gratis" if frete_gratis else "comissao"
-            return {
-                "comissao": self.TAXAS_SHOPEE[chave_comissao],
-            }
+            comissao_pct, _ = regras_shopee.obter_faixa(preco_venda)
+            return {"comissao": comissao_pct}
         elif self.marketplace == "mercadolivre":
             chave = "comissao_premium" if self.tipo_vendedor == "premium" else "comissao_classico"
-            return {
-                "comissao": self.TAXAS_MERCADO_LIVRE[chave],
-            }
+            return {"comissao": self.TAXAS_MERCADO_LIVRE[chave]}
         else:
             return {}
     
     def calcular_taxa_fixa(self, preco_venda: float, cnpj: bool = False,
                            cpf_alto_volume: bool = False) -> float:
         """
-        Calcula taxa fixa por item vendido com regra de proteção.
+        Retorna a tarifa fixa por item segundo a faixa de preço (vigência 01/03/2026).
 
-        Regras 2026:
-          - CNPJ: R$ 5,00
-          - CPF < 450 pedidos/90 dias: R$ 7,00
-          - CPF ≥ 450 pedidos/90 dias: R$ 4,00
-          - Regra de Proteção: para produtos < R$ 10, taxa ≤ 50% do preço
+        Regras:
+          - CNPJ e CPF baixo volume: tarifa da faixa (R$4 / R$16 / R$20 / R$26)
+          - CPF ≥ 450 pedidos/90 dias: tarifa da faixa + R$3 adicional
+          - O parâmetro cnpj não altera o valor (faixas iguais para CNPJ e CPF)
 
         Args:
-            preco_venda: Preço de venda do produto
-            cnpj: True se vendedor tem CNPJ
+            preco_venda: Preço de venda do produto (determina a faixa)
+            cnpj: Ignorado na estrutura vigente (faixas iguais para CNPJ/CPF)
             cpf_alto_volume: True se CPF com ≥ 450 pedidos nos últimos 90 dias
         """
         if self.marketplace != "shopee":
             return 0.0
 
-        if cnpj:
-            taxa_base = self.TAXAS_SHOPEE["taxa_fixa_cnpj"]       # R$ 5,00
-        elif cpf_alto_volume:
-            taxa_base = self.TAXAS_SHOPEE["taxa_fixa_cpf_alto_volume"]  # R$ 4,00
-        else:
-            taxa_base = self.TAXAS_SHOPEE["taxa_fixa"]             # R$ 7,00
-
-        # Regra de proteção: taxa ≤ 50% do preço para produtos baratos
-        limite_protecao = preco_venda * self.REGRA_PROTECAO_TAXA_FIXA
-        return min(taxa_base, limite_protecao)
+        _, tarifa_fixa = regras_shopee.obter_faixa(preco_venda)
+        if cpf_alto_volume:
+            tarifa_fixa += self.CPF_ALTO_VOLUME_ADICIONAL
+        return tarifa_fixa
     
     def calcular_comissao_valor(self, preco_venda: float, frete_gratis: bool = False) -> float:
         """
-        Calcula o valor absoluto da comissão, respeitando o teto de R$ 100,00.
+        Calcula o valor absoluto da comissão conforme a faixa de preço.
+        O parâmetro frete_gratis é ignorado (Frete Grátis obrigatório desde 01/03/2026;
+        já embutido nas alíquotas de cada faixa — sem teto de R$100).
 
         Args:
             preco_venda: Preço de venda do produto
-            frete_gratis: Se True, aplica comissão do Programa Frete Grátis (20%)
+            frete_gratis: Ignorado (mantido por compatibilidade)
         """
-        taxas_mp = self.obter_taxas_marketplace(frete_gratis=frete_gratis)
-        comissao_percentual = taxas_mp.get("comissao", 0.0)
-        comissao_valor = preco_venda * comissao_percentual
-        teto = self.TAXAS_SHOPEE.get("comissao_limite_maximo", float('inf'))
-        return min(comissao_valor, teto)
+        comissao_pct, _ = regras_shopee.obter_faixa(preco_venda)
+        return preco_venda * comissao_pct
 
-    def calcular_taxas_totais(self, frete_gratis: bool = False) -> float:
-        """Calcula soma de todas as taxas percentuais (marketplace + impostos)"""
-        taxas_mp = sum(self.obter_taxas_marketplace(frete_gratis=frete_gratis).values())
+    def calcular_taxas_totais(self, preco_venda: float = 0.0, frete_gratis: bool = False) -> float:
+        """Calcula soma das taxas percentuais (comissão da faixa + impostos)."""
+        taxas_mp = sum(self.obter_taxas_marketplace(preco_venda=preco_venda).values())
         taxas_impostos = sum(self.IMPOSTOS.values())
         return taxas_mp + taxas_impostos
     
@@ -162,23 +144,17 @@ class CalculadoraMargem:
             custo: Preço de custo do produto no fornecedor
             preco_venda: Preço de venda no marketplace
             custo_embalagem: Custo de embalagem (None = usa padrão)
-            cnpj: True se vendedor tem CNPJ (taxa fixa R$ 5)
-            cpf_alto_volume: True se CPF ≥ 450 pedidos/90 dias (taxa fixa R$ 4)
-            frete_gratis: True se participante do Programa Frete Grátis (+6%)
+            cnpj: Informativo (faixas iguais para CNPJ/CPF desde 01/03/2026)
+            cpf_alto_volume: True se CPF ≥ 450 pedidos/90 dias (+R$3 na tarifa)
+            frete_gratis: Ignorado (Frete Grátis obrigatório desde 01/03/2026)
         """
         if preco_venda <= 0:
             return 0.0
 
-        # Comissão com teto de R$ 100
-        valor_comissao = self.calcular_comissao_valor(preco_venda, frete_gratis)
-
-        # Impostos sobre valor de venda
+        valor_comissao = self.calcular_comissao_valor(preco_venda)
         valor_impostos = preco_venda * sum(self.IMPOSTOS.values())
-
-        # Taxa fixa (regras CPF/CNPJ/alto volume)
         taxa_fixa = self.calcular_taxa_fixa(preco_venda, cnpj, cpf_alto_volume)
 
-        # Custos fixos operacionais
         custo_emb = custo_embalagem if custo_embalagem is not None else self.CUSTOS_OPERACIONAIS["embalagem"]
         custos_fixos = custo_emb + self.CUSTOS_OPERACIONAIS["frete_fornecedor"]
 
@@ -187,30 +163,52 @@ class CalculadoraMargem:
         return lucro_liquido / preco_venda
     
     def calcular_preco_minimo(
-        self, 
-        custo: float, 
+        self,
+        custo: float,
         margem_desejada: float = 0.15,
-        custo_embalagem: Optional[float] = None
+        custo_embalagem: Optional[float] = None,
+        cpf_alto_volume: bool = False
     ) -> float:
         """
-        Calcula preço mínimo de venda para atingir margem desejada
-        
+        Calcula preço mínimo de venda para atingir a margem desejada.
+        Para Shopee, itera pelas faixas de preço até encontrar um resultado consistente.
+
         Args:
             custo: Preço de custo do produto
             margem_desejada: Margem líquida desejada (ex: 0.15 = 15%)
             custo_embalagem: Custo de embalagem (opcional)
-        
-        Returns:
-            Preço mínimo de venda
+            cpf_alto_volume: True se CPF ≥ 450 pedidos/90 dias
         """
-        taxas_percentuais = self.calcular_taxas_totais()
         custo_emb = custo_embalagem if custo_embalagem is not None else self.CUSTOS_OPERACIONAIS["embalagem"]
-        custos_fixos = custo_emb + self.CUSTOS_OPERACIONAIS["frete_fornecedor"]
-        
-        # Fórmula: Preço = (Custo + Custos Fixos) / (1 - Taxas% - Margem Desejada)
-        preco_minimo = (custo + custos_fixos) / (1 - taxas_percentuais - margem_desejada)
-        
-        return preco_minimo
+        custos_fixos_base = custo_emb + self.CUSTOS_OPERACIONAIS["frete_fornecedor"]
+        impostos_pct = sum(self.IMPOSTOS.values())
+        adicional = regras_shopee.CPF_ALTO_VOLUME_ADICIONAL_FIXO if cpf_alto_volume else 0.0
+
+        if self.marketplace != "shopee":
+            comissao_pct = sum(self.obter_taxas_marketplace().values())
+            denominador = 1 - comissao_pct - impostos_pct - margem_desejada
+            return (custo + custos_fixos_base) / denominador if denominador > 0 else float('inf')
+
+        faixas = [
+            (0.0,                        regras_shopee.FAIXA1_LIMITE_MAX, regras_shopee.FAIXA1_COMISSAO_PCT, regras_shopee.FAIXA1_TARIFA_FIXA),
+            (regras_shopee.FAIXA2_LIMITE_MIN, regras_shopee.FAIXA2_LIMITE_MAX, regras_shopee.FAIXA2_COMISSAO_PCT, regras_shopee.FAIXA2_TARIFA_FIXA),
+            (regras_shopee.FAIXA3_LIMITE_MIN, regras_shopee.FAIXA3_LIMITE_MAX, regras_shopee.FAIXA3_COMISSAO_PCT, regras_shopee.FAIXA3_TARIFA_FIXA),
+            (regras_shopee.FAIXA4_LIMITE_MIN, float('inf'),                  regras_shopee.FAIXA4_COMISSAO_PCT, regras_shopee.FAIXA4_TARIFA_FIXA),
+        ]
+
+        for faixa_min, faixa_max, comissao_pct, tarifa_fixa in faixas:
+            tf = tarifa_fixa + adicional
+            denominador = 1 - comissao_pct - impostos_pct - margem_desejada
+            if denominador <= 0:
+                continue
+            preco = (custo + custos_fixos_base + tf) / denominador
+            if faixa_min <= preco <= faixa_max:
+                return preco
+
+        # Fallback: usa Faixa 4
+        tf = regras_shopee.FAIXA4_TARIFA_FIXA + adicional
+        denominador = 1 - regras_shopee.FAIXA4_COMISSAO_PCT - impostos_pct - margem_desejada
+        return (custo + custos_fixos_base + tf) / denominador if denominador > 0 else float('inf')
     
     def calcular_preco_competitivo(
         self,
@@ -317,11 +315,12 @@ class CalculadoraMargem:
         Args:
             custo: Preço de custo do produto
             preco_venda: Preço de venda
-            cnpj: True se vendedor tem CNPJ (taxa fixa R$ 5)
-            cpf_alto_volume: True se CPF ≥ 450 pedidos/90 dias (taxa fixa R$ 4)
-            frete_gratis: True se participante do Programa Frete Grátis (+6% comissão)
+            cnpj: Informativo (faixas iguais para CNPJ/CPF desde 01/03/2026)
+            cpf_alto_volume: True se CPF ≥ 450 pedidos/90 dias (+R$3 na tarifa)
+            frete_gratis: Ignorado (Frete Grátis obrigatório desde 01/03/2026)
         """
-        valor_comissao = self.calcular_comissao_valor(preco_venda, frete_gratis)
+        comissao_pct, tarifa_faixa = regras_shopee.obter_faixa(preco_venda) if self.marketplace == "shopee" else (sum(self.obter_taxas_marketplace(preco_venda).values()), 0.0)
+        valor_comissao = preco_venda * comissao_pct
         valor_impostos = preco_venda * sum(self.IMPOSTOS.values())
         valor_taxa_fixa = self.calcular_taxa_fixa(preco_venda, cnpj, cpf_alto_volume)
         custo_embalagem = self.CUSTOS_OPERACIONAIS.get("embalagem", 0.50)
@@ -332,14 +331,14 @@ class CalculadoraMargem:
 
         margem_bruta = self.calcular_margem_bruta(custo, preco_venda)
         margem_liquida = self.calcular_margem_liquida(
-            custo, preco_venda, cnpj=cnpj,
-            cpf_alto_volume=cpf_alto_volume, frete_gratis=frete_gratis
+            custo, preco_venda, cnpj=cnpj, cpf_alto_volume=cpf_alto_volume
         )
 
         return {
             "preco_venda": preco_venda,
             "custo_produto": custo,
             "comissao": valor_comissao,
+            "comissao_pct": comissao_pct,
             "taxa_fixa": valor_taxa_fixa,
             "impostos": valor_impostos,
             "embalagem": custo_embalagem,
