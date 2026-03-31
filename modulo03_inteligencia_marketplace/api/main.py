@@ -3,13 +3,15 @@ API REST - FastAPI para Sistema de Consolidação de Fornecedores
 
 Endpoints:
 - POST /consolidar - Consolida fornecedores
+- POST /categorizar-lote - Categoriza produtos já consolidados usando ML
 - GET /produtos - Lista produtos
 - GET /produtos/{id} - Busca produto por ID
 - POST /buscar - Busca semântica por texto
 - POST /matching - Matching com marketplace
 - GET /categorias - Lista categorias
 - GET /estatisticas - Estatísticas do sistema
-- POST /invalidar-cache - Invalida cache de embeddings
+- POST /cache/invalidar - Invalida cache de embeddings
+- GET /health - Health check detalhado
 """
 
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Query, Depends, Request
@@ -172,7 +174,35 @@ class MatchingCandidato(BaseModel):
     url_imagem: Optional[str]
 
 
-# ==================== ENDPOINTS ====================
+class CategorizarLoteRequest(BaseModel):
+    """Request para categorização em lote de produtos já consolidados"""
+    ids_produtos: Optional[List[str]] = Field(None, description="IDs específicos para categorizar. Se vazio, categoriza todos")
+    usar_imagem: bool = Field(False, description="Usar CLIP para análise de imagem (mais lento)")
+    force_reprocess: bool = Field(False, description="Forçar reprocessamento mesmo se já categorizado")
+
+
+class ProdutoCategorizado(BaseModel):
+    """Produto com resultado da categorização"""
+    id_interno: str
+    titulo: str
+    categoria_shopee: Optional[str]
+    score_shopee: Optional[float]
+    categoria_ml: Optional[str]
+    score_ml: Optional[float]
+    requer_revisao: bool
+    metodo: str
+
+
+class CategorizarLoteResponse(BaseModel):
+    """Response da categorização em lote"""
+    status: str
+    total_processado: int
+    categorizados: int
+    requerem_revisao: int
+    taxa_sucesso: float
+    produtos: List[ProdutoCategorizado]
+    tempo_segundos: float
+    timestamp: str
 
 @app.get("/")
 async def root():
@@ -602,6 +632,86 @@ async def limpar_cache_antigo(dias: int = Query(30, ge=1, le=365)):
     }
 
 
+@app.post("/categorizar-lote", response_model=CategorizarLoteResponse)
+async def categorizar_lote(
+    request: CategorizarLoteRequest,
+    current_user: User = Depends(require_admin)
+):
+    """
+    Categoriza produtos já consolidados usando ML
+    
+    **Requer**: Role admin
+    
+    Usa embeddings de texto (Sentence Transformer) e opcionalmente imagem (CLIP)
+    para categorizar produtos nos taxonomias da Shopee e Mercado Livre.
+    
+    **Fluxo**:
+    1. Seleciona produtos (todos ou IDs específicos)
+    2. Gera embeddings de texto/título
+    3. Compara com embeddings de categorias pré-computadas
+    4. Retorna top categorias com scores de similaridade
+    
+    **Cache**: Resultados são cacheados automaticamente. Use `force_reprocess=True` para recalcular.
+    """
+    import time
+    
+    if not pipeline or not pipeline.consolidador.produtos_unificados:
+        raise HTTPException(status_code=400, detail="Nenhum produto consolidado disponível")
+    
+    inicio = time.time()
+    
+    # Seleciona produtos
+    produtos_para_categorizar = []
+    for p in pipeline.consolidador.produtos_unificados:
+        # Se IDs especificados, filtra
+        if request.ids_produtos and p.id_interno not in request.ids_produtos:
+            continue
+        # Se não force_reprocess, pula já categorizados
+        if not request.force_reprocess and p.categorizacao.categoria_shopee:
+            continue
+        produtos_para_categorizar.append(p)
+    
+    total = len(produtos_para_categorizar)
+    if total == 0:
+        raise HTTPException(status_code=400, detail="Nenhum produto para categorizar (todos já categorizados ou IDs inválidos)")
+    
+    # Categoriza
+    stats = pipeline.categorizador.categorizar_lote(
+        produtos=produtos_para_categorizar,
+        usar_imagem=request.usar_imagem,
+        mostrar_progresso=False  # API não mostra progresso no console
+    )
+    
+    # Monta response
+    produtos_response = []
+    for p in produtos_para_categorizar:
+        produtos_response.append(
+            ProdutoCategorizado(
+                id_interno=p.id_interno,
+                titulo=p.titulo,
+                categoria_shopee=p.categorizacao.categoria_shopee,
+                score_shopee=p.categorizacao.score_shopee,
+                categoria_ml=p.categorizacao.categoria_ml,
+                score_ml=p.categorizacao.score_ml,
+                requer_revisao=p.categorizacao.requer_revisao,
+                metodo=p.categorizacao.metodo_categorizacao or "sentence_transformer"
+            )
+        )
+    
+    tempo_total = time.time() - inicio
+    
+    return CategorizarLoteResponse(
+        status="sucesso",
+        total_processado=total,
+        categorizados=stats['categorizados'],
+        requerem_revisao=stats['requerem_revisao'],
+        taxa_sucesso=stats['taxa_sucesso'],
+        produtos=produtos_response,
+        tempo_segundos=round(tempo_total, 2),
+        timestamp=datetime.now().isoformat()
+    )
+
+
 @app.get("/healthcheck")
 async def healthcheck():
     """Verifica a saúde do sistema"""
@@ -639,6 +749,7 @@ Documentação interativa:
 
 Endpoints principais:
   • POST /consolidar - Consolida fornecedores
+  • POST /categorizar-lote - Categoriza produtos já consolidados
   • POST /buscar - Busca semântica
   • POST /matching - Matching com marketplace
   • GET /produtos - Lista produtos
