@@ -41,30 +41,35 @@ ARQUIVO_CACHE = PASTA_CACHE / "cache_utimix.db"
 
 @dataclass
 class ProdutoUtimix:
-    url: str = ""
+    # Campos principais (ordem do CSV de saída)
     titulo: str = ""
-    codigo: str = ""
-    preco: str = ""
-    preco_promocional: str = ""
-    categoria: str = ""
-    subcategoria: str = ""
-    fornecedor: str = "Utimix"
-    imagem: str = ""
-    descricao: str = ""
-    altura: str = ""
-    largura: str = ""
-    comprimento: str = ""
-    dimensoes: str = ""
+    quantidade: str = ""       # Unidades por caixa / qtd mínima
+    preco: str = ""            # Preço Unidade
+    # Especificações técnicas (colunas separadas)
     peso: str = ""
+    comprimento: str = ""
+    largura: str = ""
+    altura: str = ""
+    dimensoes: str = ""        # Texto original completo
+    inmetro: str = ""
+    embalagem: str = ""
     composicao: str = ""
     tamanho: str = ""
-    contem: str = ""
     cor: str = ""
-    referencia: str = ""
+    contem: str = ""
+    # Identificação
+    url: str = ""
+    imagem: str = ""           # URL da imagem
+    codigo: str = ""
     codigo_barras: str = ""
     ncm: str = ""
     ipi: str = ""
-    embalagem: str = ""
+    referencia: str = ""
+    categoria: str = ""
+    subcategoria: str = ""
+    fornecedor: str = "Utimix"
+    preco_promocional: str = ""
+    descricao: str = ""
     unidade_caixa: str = ""
     data_atualizacao: str = ""
 
@@ -80,11 +85,11 @@ class CacheUtimix:
     """Cache local SQLite para retomada após falhas e comparação de preços."""
 
     COLUNAS = [
-        "codigo", "url", "titulo", "preco", "preco_promocional",
-        "categoria", "subcategoria", "fornecedor", "imagem", "descricao",
-        "altura", "largura", "comprimento", "dimensoes", "peso",
-        "composicao", "tamanho", "contem", "cor", "referencia",
-        "codigo_barras", "ncm", "ipi", "embalagem", "unidade_caixa",
+        "codigo", "titulo", "quantidade", "preco", "preco_promocional",
+        "peso", "comprimento", "largura", "altura", "dimensoes",
+        "inmetro", "embalagem", "composicao", "tamanho", "cor", "contem",
+        "url", "imagem", "codigo_barras", "ncm", "ipi", "referencia",
+        "categoria", "subcategoria", "fornecedor", "descricao", "unidade_caixa",
         "data_atualizacao",
     ]
 
@@ -364,10 +369,9 @@ class ColetorUtimix:
                             continue
                         if not url.startswith(BASE_URL):
                             continue
-                        # Evita links de conta/carrinho/contato
-                        ignora = ["login", "entrar", "conta", "carrinho", "cart",
-                                  "checkout", "contato", "sobre", "faq", "logout"]
-                        if any(i in href.lower() for i in ignora):
+                        # No WooCommerce, categorias de produto ficam em /categoria/
+                        # Aceita apenas URLs de categoria para evitar páginas de conta/info
+                        if "/categoria/" not in href.lower() and "/category/" not in href.lower():
                             continue
                         # Limpa tags HTML do nome (ícones inline no menu)
                         nome_limpo = re.sub(r'<[^>]+>', '', texto).strip()
@@ -429,15 +433,15 @@ class ColetorUtimix:
         pagina = 1
 
         seletores_produto_link = [
-            'a[href*="/produto"]',
-            'a[href*="/product"]',
-            'a[href*="/p/"]',
-            '.product a[href]',
-            '.produto a[href]',
-            '[class*="product"] a[href]',
-            '[class*="produto"] a[href]',
-            '[class*="item"] a[href]',
-            '.card a[href]',
+            # WooCommerce (padrão)
+            'ul.products li.product a.woocommerce-LoopProduct-link',
+            '.woocommerce-loop-product__link',
+            'li.product a[href]:not([href*="/categoria/"]):not([href*="/category/"])',
+            # Genéricos
+            'a[href*="/produto/"]',
+            'a[href*="/product/"]',
+            '.product-item a[href]',
+            '[class*="product-loop"] a[href]',
         ]
 
         seletores_proxima_pagina = [
@@ -481,6 +485,9 @@ class ColetorUtimix:
                         url = href if href.startswith("http") else BASE_URL + href
                         if url in urls or not url.startswith(BASE_URL):
                             continue
+                        # Aceita apenas URLs que parecem páginas de produto
+                        if "/produto/" not in url and "/product/" not in url:
+                            continue
                         urls.add(url)
                         novos_pagina += 1
                         produtos_info.append({
@@ -491,6 +498,23 @@ class ColetorUtimix:
                         break
                 except:
                     continue
+
+            # Se nenhum seletor funcionou, tenta HTML direto com regex
+            if novos_pagina == 0:
+                try:
+                    html = await page.content()
+                    matches = re.findall(
+                        r'href=["\'](' + re.escape(BASE_URL) + r'/(?:produto|product)/[^"\'>]+)["\']',
+                        html
+                    )
+                    for url_match in matches:
+                        url_m = url_match.split('?')[0].rstrip('/')
+                        if url_m not in urls:
+                            urls.add(url_m)
+                            novos_pagina += 1
+                            produtos_info.append({"url": url_m, "categoria": categoria["nome"]})
+                except:
+                    pass
 
             if novos_pagina == 0:
                 break
@@ -565,14 +589,24 @@ class ColetorUtimix:
                 imagens = jsonld.get("image") or []
                 if isinstance(imagens, str):
                     imagens = [imagens]
+                elif isinstance(imagens, dict):
+                    imagens = [imagens]
                 if imagens:
-                    produto.imagem = imagens[0].replace("\\/", "/")
+                    img0 = imagens[0]
+                    if isinstance(img0, dict):
+                        img0 = img0.get("url") or img0.get("contentUrl") or ""
+                    produto.imagem = str(img0).replace("\\/", "/")
                 if jsonld.get("brand") and isinstance(jsonld["brand"], dict):
                     pass  # pode usar depois
 
             # --- 2. Título via HTML ---
             if not produto.titulo:
                 for sel in [
+                    # WooCommerce
+                    "h1.product_title",
+                    "h1.entry-title",
+                    ".product_title",
+                    # Genéricos
                     "h1.product-title", "h1.titulo-produto", "h1",
                     ".product-name h1", ".product-name", "[itemprop='name']",
                     "[class*='product-title']", "[class*='titulo']",
@@ -595,9 +629,14 @@ class ColetorUtimix:
             # --- 3. Preço via HTML ---
             if not produto.preco:
                 for sel in [
+                    # WooCommerce
+                    ".woocommerce-Price-amount bdi",
+                    ".woocommerce-Price-amount",
+                    ".price .amount",
+                    "p.price",
+                    # Genéricos
                     "[class*='preco']", "[class*='price']", ".valor",
                     "[itemprop='price']", ".product-price", ".regular-price",
-                    ".woocommerce-Price-amount",
                 ]:
                     try:
                         el = page.locator(sel).first
@@ -626,6 +665,11 @@ class ColetorUtimix:
             # --- 4. Imagem principal via HTML ---
             if not produto.imagem:
                 for sel in [
+                    # WooCommerce
+                    ".woocommerce-product-gallery__image img",
+                    ".woocommerce-product-gallery img",
+                    ".wp-post-image",
+                    # Genéricos
                     ".product-image img", ".foto-produto img", ".swiper-slide img",
                     "[class*='product'] img", "img[itemprop='image']",
                     ".gallery img", "img.main", "img[data-src]",
@@ -652,12 +696,53 @@ class ColetorUtimix:
                         produto.codigo = m.group(1).strip()
                         break
 
+            # WooCommerce SKU via .sku
+            if not produto.codigo:
+                try:
+                    el = page.locator(".sku").first
+                    if await el.count() > 0:
+                        sku = (await el.inner_text()).strip()
+                        if sku:
+                            produto.codigo = sku
+                except:
+                    pass
+
             # Fallback: usa parte final da URL como código
             if not produto.codigo:
                 partes = info["url"].rstrip("/").split("/")
                 produto.codigo = partes[-1][:30]
 
-            # --- 6. Atributos (descrição, medidas, EAN) via texto da página ---
+            # --- 6. Atributos WooCommerce via tabela de especificações ---
+            try:
+                atribs = await page.evaluate("""
+                    () => {
+                        const result = {};
+                        // Tabela de atributos WooCommerce
+                        document.querySelectorAll('.woocommerce-product-attributes tr').forEach(tr => {
+                            const th = tr.querySelector('th');
+                            const td = tr.querySelector('td');
+                            if (th && td) result[th.innerText.trim()] = td.innerText.trim();
+                        });
+                        // Seção de Especificações Técnicas (lista/parágrafo personalizado)
+                        const specs = document.querySelector(
+                            '.especificacoes, .specs, [class*="especificac"], #especificacoes, #tab-description'
+                        );
+                        if (specs) result['__specs_bloco__'] = specs.innerText;
+                        // Descrição curta WooCommerce
+                        const shortDesc = document.querySelector('.woocommerce-product-details__short-description');
+                        if (shortDesc) result['__descricao_curta__'] = shortDesc.innerText;
+                        // Abas de informações adicionais
+                        const addInfo = document.querySelector('#tab-additional_information, .woocommerce-Tabs-panel--additional_information');
+                        if (addInfo) result['__info_adicional__'] = addInfo.innerText;
+                        return result;
+                    }
+                """)
+                if atribs:
+                    self._aplicar_atributos_woo(produto, atribs)
+            except:
+                pass
+
+            # --- 7. Fallback: extração via regex no texto da página ---
             try:
                 texto = await page.inner_text("body")
                 self._extrair_atributos(produto, texto)
@@ -673,8 +758,48 @@ class ColetorUtimix:
     # Extração de atributos via regex
     # ------------------------------------------------------------------
 
+    def _aplicar_atributos_woo(self, produto: ProdutoUtimix, atribs: dict):
+        """Aplica atributos extraídos da tabela WooCommerce ao produto."""
+        mapa = {
+            # Chave WooCommerce -> campo do dataclass
+            "peso": "peso", "peso do produto": "peso", "weight": "peso",
+            "comprimento": "comprimento", "length": "comprimento",
+            "largura": "largura", "width": "largura",
+            "altura": "altura", "height": "altura",
+            "dimensoes": "dimensoes", "dimensões": "dimensoes",
+            "inmetro": "inmetro", "certificado inmetro": "inmetro",
+            "embalagem": "embalagem", "tipo de embalagem": "embalagem",
+            "composicao": "composicao", "composição": "composicao", "material": "composicao",
+            "tamanho": "tamanho", "size": "tamanho",
+            "cor": "cor", "color": "cor",
+            "ean": "codigo_barras", "codigo de barras": "codigo_barras", "gtin": "codigo_barras",
+            "ncm": "ncm",
+            "ipi": "ipi",
+            "quantidade": "quantidade", "quantidade por caixa": "quantidade",
+            "caixa com": "quantidade", "qtd por caixa": "quantidade",
+            "unidades por caixa": "quantidade",
+            "referencia": "referencia", "referência": "referencia", "sku": "codigo",
+        }
+
+        for chave_raw, valor in atribs.items():
+            if chave_raw.startswith("__"):
+                continue
+            chave = chave_raw.lower().strip()
+            campo = mapa.get(chave)
+            if campo and not getattr(produto, campo):
+                setattr(produto, campo, valor.strip()[:150])
+
+        # Processa blocos de texto das abas
+        for chave_bloco in ["__specs_bloco__", "__descricao_curta__", "__info_adicional__"]:
+            bloco = atribs.get(chave_bloco, "")
+            if bloco:
+                self._extrair_atributos(produto, bloco)
+
     def _extrair_atributos(self, produto: ProdutoUtimix, texto: str):
         """Parseia atributos comuns a partir do texto bruto da página."""
+        # Valor aprox. helper: "aproximadamente 1,2 kg" ou "1,2 kg" ou "1.2kg"
+        _val = r"(?:aproximadamente\s+)?([\d][,\.\d]*)\s*"
+
         padroes_atrib = {
             "codigo_barras": [
                 r"(?:EAN|GTIN|C[oó]digo\s+de\s+[Bb]arras)\s*[:\-]?\s*(\d{8,14})",
@@ -685,11 +810,20 @@ class ColetorUtimix:
             "ipi": [
                 r"IPI\s*[:\-]?\s*([\d,\.]+)\s*%?",
             ],
+            "inmetro": [
+                r"[Ii][Nn][Mm][Ee][Tt][Rr][Oo]\s*[:\-]?\s*([^\n|]{2,80})",
+                r"[Cc]ertificado\s+[Ii]nmetro\s*[:\-]?\s*([^\n|]{2,60})",
+            ],
             "embalagem": [
                 r"[Ee]mbalagem\s*[:\-]?\s*([^\n|]{3,60})",
             ],
+            "quantidade": [
+                r"(?:[Qq]uantidade\s+(?:por\s+)?[Cc]aixa|[Cc]aixa\s+[Cc]om|[Uu]nidades?\s+(?:por|na)\s+[Cc]aixa|[Qq]td\.?\s+[Cc]aixa)\s*[:\-]?\s*(\d+)",
+                r"[Cc]aixa\s+[Cc]om\s+(\d+)\s+(?:unidades?|pç|peças?|und)",
+                r"[Qq]uantidade\s+[Mm][íi]nima\s*[:\-]?\s*(\d+)",
+                r"[Pp]edido\s+[Mm][íi]nimo\s*[:\-]?\s*(\d+)",
+            ],
             "unidade_caixa": [
-                r"(?:[Cc]aixa\s+[Cc]om|[Uu]nidades?\s+(?:por|na)\s+[Cc]aixa|[Cc]x\s+[Cc]om)\s*[:\-]?\s*(\d+)",
                 r"[Cc]aixa\s+[Cc]om\s+(\d+)\s+(?:unidades?|pç|peças?|und)",
             ],
             "composicao": [
@@ -697,10 +831,10 @@ class ColetorUtimix:
                 r"[Mm]aterial\s*[:\-]?\s*([^\n|]{3,60})",
             ],
             "cor": [
-                r"[Cc]or\s*[:\-]?\s*([^\n|]{2,30})",
+                r"[Cc]or\s*[:\-]?\s*([^\n|]{2,40})",
             ],
             "tamanho": [
-                r"[Tt]amanho\s*[:\-]?\s*([^\n|]{2,30})",
+                r"[Tt]amanho\s*[:\-]?\s*([^\n|]{2,40})",
             ],
             "referencia": [
                 r"[Rr]efer[eê]ncia\s*[:\-]?\s*([A-Z0-9\-\.]{2,20})",
@@ -711,12 +845,36 @@ class ColetorUtimix:
             if getattr(produto, campo):
                 continue
             for padrao in padroes:
-                m = re.search(padrao, texto)
+                m = re.search(padrao, texto, re.IGNORECASE)
                 if m:
-                    setattr(produto, campo, m.group(1).strip()[:100])
+                    setattr(produto, campo, m.group(1).strip()[:150])
                     break
 
-        # Medidas (ALT x LARG x COMP)
+        # --- Medidas individuais (padrão "Rótulo: aprox. X cm") ---
+        # Ex: "Comprimento: aproximadamente 35 cm"
+        _dim_rotulos = {
+            "comprimento": r"[Cc]omprimento\s*[:\-]?\s*" + _val + r"(cm|mm|m)\b",
+            "largura":     r"[Ll]argura\s*[:\-]?\s*" + _val + r"(cm|mm|m)\b",
+            "altura":      r"[Aa]ltura\s*[:\-]?\s*" + _val + r"(cm|mm|m)\b",
+        }
+        for campo, padrao in _dim_rotulos.items():
+            if not getattr(produto, campo):
+                m = re.search(padrao, texto, re.IGNORECASE)
+                if m:
+                    setattr(produto, campo, f"{m.group(1)} {m.group(2)}")
+
+        # Monta dimensoes se tiver ao menos 2 dimensões individuais
+        if not produto.dimensoes and sum(
+            bool(getattr(produto, d)) for d in ("comprimento", "largura", "altura")
+        ) >= 2:
+            partes = []
+            for d in ("comprimento", "largura", "altura"):
+                v = getattr(produto, d)
+                if v:
+                    partes.append(f"{d[0].upper()}: {v}")
+            produto.dimensoes = " | ".join(partes)
+
+        # --- Medidas no formato CxLxA ---
         if not produto.dimensoes:
             padroes_medida = [
                 r"(\d+[,.]?\d*)\s*(?:cm|mm)\s*[xX×]\s*(\d+[,.]?\d*)\s*(?:cm|mm)\s*[xX×]\s*(\d+[,.]?\d*)\s*(cm|mm)",
@@ -728,20 +886,20 @@ class ColetorUtimix:
                 if m:
                     grupos = m.groups()
                     if len(grupos) >= 4:
-                        produto.altura = grupos[0]
-                        produto.largura = grupos[1]
-                        produto.comprimento = grupos[2]
+                        if not produto.comprimento: produto.comprimento = f"{grupos[0]} {grupos[3]}"
+                        if not produto.largura:     produto.largura     = f"{grupos[1]} {grupos[3]}"
+                        if not produto.altura:      produto.altura      = f"{grupos[2]} {grupos[3]}"
                         produto.dimensoes = f"{grupos[0]} x {grupos[1]} x {grupos[2]} {grupos[3]}"
                     elif len(grupos) >= 3:
-                        produto.largura = grupos[0]
-                        produto.comprimento = grupos[1]
+                        if not produto.largura:     produto.largura     = f"{grupos[0]} {grupos[2]}"
+                        if not produto.comprimento: produto.comprimento = f"{grupos[1]} {grupos[2]}"
                         produto.dimensoes = f"{grupos[0]} x {grupos[1]} {grupos[2]}"
                     break
 
-        # Peso
+        # --- Peso ---
         if not produto.peso:
             m = re.search(
-                r"[Pp]eso\s*(?:[Aa]prox\.?)?\s*[:\-]?\s*([\d,\.]+)\s*(kg|g|gr)\b",
+                r"[Pp]eso\s*(?:do\s+produto\s*)?[:\-]?\s*" + _val + r"(kg|g|gr)\b",
                 texto, re.IGNORECASE
             )
             if m:
@@ -764,8 +922,14 @@ class ColetorUtimix:
         hora = datetime.now().strftime("%H%M%S")
         arquivo = PASTA_PLANILHAS / f"fornecedor_utimix_{data}_{hora}.csv"
 
-        campos = list(ProdutoUtimix.__dataclass_fields__.keys())
-        campos = [c for c in campos if c != "data_atualizacao"] + ["data_atualizacao"]
+        # Ordem de colunas orientada ao usuário final
+        campos = [
+            "titulo", "quantidade", "preco",
+            "peso", "comprimento", "largura", "altura", "dimensoes",
+            "inmetro", "embalagem", "composicao", "tamanho", "cor", "contem",
+            "url", "imagem", "codigo", "codigo_barras", "ncm", "ipi",
+            "categoria", "fornecedor", "data_atualizacao",
+        ]
 
         with open(arquivo, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=campos, delimiter=";", extrasaction="ignore")
@@ -787,8 +951,14 @@ class ColetorUtimix:
         print("=" * 70)
 
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=self.headless)
-            context = await browser.new_context(viewport={"width": 1920, "height": 1080})
+            browser = await p.chromium.launch(
+                headless=self.headless,
+                args=["--disable-blink-features=AutomationControlled"]
+            )
+            context = await browser.new_context(
+                viewport={"width": 1920, "height": 1080},
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            )
             page = await context.new_page()
 
             login_ok = await self.login(page)
@@ -830,8 +1000,14 @@ class ColetorUtimix:
         inicio = time.perf_counter()
 
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=self.headless)
-            context = await browser.new_context(viewport={"width": 1920, "height": 1080})
+            browser = await p.chromium.launch(
+                headless=self.headless,
+                args=["--disable-blink-features=AutomationControlled"]
+            )
+            context = await browser.new_context(
+                viewport={"width": 1920, "height": 1080},
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            )
             page = await context.new_page()
 
             login_ok = await self.login(page)

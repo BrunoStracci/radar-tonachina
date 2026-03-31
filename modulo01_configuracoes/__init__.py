@@ -6,5 +6,6 @@ from .fundacao import (
     regras_api,
     regras_kwai,
     regras_ml,
+    regras_pdf,
     regras_shopee,
 )

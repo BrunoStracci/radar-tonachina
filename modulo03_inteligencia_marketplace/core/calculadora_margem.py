@@ -28,8 +28,8 @@ class CalculadoraMargem:
 
     # --- Mercado Livre (lido do arquivo oficial) ---
     TAXAS_MERCADO_LIVRE = {
-        "comissao_classico": regras_ml.COMISSAO_CLASSICO_PCT,    # 17%
-        "comissao_premium": regras_ml.COMISSAO_PREMIUM_PCT,      # 18%
+        "comissao_classico": regras_ml.COMISSAO_CLASSICO_PCT,    # 13% representativo (faixa 10-14%)
+        "comissao_premium": regras_ml.COMISSAO_PREMIUM_PCT,      # 17% representativo (faixa 15-19%)
     }
 
     # --- Impostos e custos operacionais ---
@@ -87,13 +87,14 @@ class CalculadoraMargem:
             cnpj: Ignorado na estrutura vigente (faixas iguais para CNPJ/CPF)
             cpf_alto_volume: True se CPF com ≥ 450 pedidos nos últimos 90 dias
         """
-        if self.marketplace != "shopee":
-            return 0.0
-
-        _, tarifa_fixa = regras_shopee.obter_faixa(preco_venda)
-        if cpf_alto_volume:
-            tarifa_fixa += self.CPF_ALTO_VOLUME_ADICIONAL
-        return tarifa_fixa
+        if self.marketplace == "shopee":
+            _, tarifa_fixa = regras_shopee.obter_faixa(preco_venda)
+            if cpf_alto_volume:
+                tarifa_fixa += self.CPF_ALTO_VOLUME_ADICIONAL
+            return tarifa_fixa
+        elif self.marketplace == "mercadolivre":
+            return regras_ml.obter_custo_fixo(preco_venda)
+        return 0.0
     
     def calcular_comissao_valor(self, preco_venda: float, frete_gratis: bool = False) -> float:
         """
@@ -184,7 +185,30 @@ class CalculadoraMargem:
         impostos_pct = sum(self.IMPOSTOS.values())
         adicional = regras_shopee.CPF_ALTO_VOLUME_ADICIONAL_FIXO if cpf_alto_volume else 0.0
 
-        if self.marketplace != "shopee":
+        if self.marketplace == "mercadolivre":
+            comissao_pct = sum(self.obter_taxas_marketplace().values())
+            denominador = 1 - comissao_pct - impostos_pct - margem_desejada
+            if denominador <= 0:
+                return float('inf')
+            # Itera pelas faixas de custo fixo do ML
+            ml_faixas = [
+                (0.0, regras_ml.PRECO_LIMITE_REGRA_PROPORCIONAL),   # <R$12,50: 50% do preço
+                (regras_ml.PRECO_LIMITE_REGRA_PROPORCIONAL, 29.00),  # R$12,50-R$29: R$6,25
+                (29.00, 50.00),                                       # R$29-R$50: R$6,50
+                (50.00, regras_ml.PRECO_LIMITE_SEM_CUSTO_FIXO),      # R$50-R$79: R$6,75
+                (regras_ml.PRECO_LIMITE_SEM_CUSTO_FIXO, float('inf')),# >= R$79: R$0
+            ]
+            for faixa_min, faixa_max in ml_faixas:
+                custo_fixo_estimado = regras_ml.obter_custo_fixo(
+                    (faixa_min + min(faixa_max, faixa_min + 1)) / 2
+                    if faixa_max < float('inf') else faixa_min + 1
+                )
+                preco = (custo + custos_fixos_base + custo_fixo_estimado) / denominador
+                if faixa_min <= preco < faixa_max:
+                    return preco
+            # Fallback: sem custo fixo (produto >= R$79)
+            return (custo + custos_fixos_base) / denominador
+        elif self.marketplace != "shopee":
             comissao_pct = sum(self.obter_taxas_marketplace().values())
             denominador = 1 - comissao_pct - impostos_pct - margem_desejada
             return (custo + custos_fixos_base) / denominador if denominador > 0 else float('inf')

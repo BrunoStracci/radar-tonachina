@@ -1,0 +1,15 @@
+# Dependências do coletor_pdf_v1.py — Pipeline de Rota Inteligente
+# Instale com: pip install -r requirements_pdf.txt
+
+# Camada 1 — Extrator estruturado (PDFs com texto selecionável)
+pdfplumber>=0.11.0
+
+# Camada 2 — Render de páginas PDF para imagem
+pymupdf>=1.24.0
+Pillow>=10.0.0
+
+# Camada 2 — Vision API (Gemini 1.5 Flash)
+google-generativeai>=0.7.0
+
+# Camada 3 — OCR local (fallback CPU, sem GPU necessária)
+easyocr>=1.7.0
