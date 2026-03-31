@@ -32,6 +32,13 @@ dados/planilhas/
 dados/debug/
 dados/screenshots/
 
+# Planilhas de fornecedores (dados reais)
+modulo02_motor_de_busca/dados/planilhas/
+modulo02_motor_de_busca/dados/cache/
+
+# Relatórios com dados reais de produtos
+relatorios/*.csv
+
 # Arquivos de IDE
 .windsurf/
 .vscode/

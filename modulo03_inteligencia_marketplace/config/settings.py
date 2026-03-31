@@ -47,8 +47,14 @@ class Settings:
     
     # ========== BANCO DE DADOS ==========
     DB_PATH: str = os.getenv("DB_PATH", str(ROOT_DIR / "sistema_arbitragem.db"))
-    CACHE_CLINK_PATH: str = os.getenv("CACHE_CLINK_PATH", str(ROOT_DIR / "cache_clink.db"))
-    CACHE_ZEINIMPORT_PATH: str = os.getenv("CACHE_ZEINIMPORT_PATH", str(ROOT_DIR / "cache_zeinimport.db"))
+    CACHE_CLINK_PATH: str = os.getenv(
+        "CACHE_CLINK_PATH",
+        str(ROOT_DIR / "modulo02_motor_de_busca" / "dados" / "cache" / "cache_clink.db")
+    )
+    CACHE_ZEINIMPORT_PATH: str = os.getenv(
+        "CACHE_ZEINIMPORT_PATH",
+        str(ROOT_DIR / "modulo02_motor_de_busca" / "dados" / "cache" / "cache_zeinimport.db")
+    )
     
     # ========== PARÂMETROS DE NEGÓCIO ==========
     MARGEM_MINIMA_PADRAO: float = float(os.getenv("MARGEM_MINIMA_PADRAO", "0.12"))  # 12%
@@ -64,9 +70,10 @@ class Settings:
     SCORE_MINIMO_CONFIAVEL: float = float(os.getenv("SCORE_MINIMO_CONFIAVEL", "85.0"))
     
     # ========== DIRETÓRIOS ==========
-    DIR_PLANILHAS: Path = ROOT_DIR / "planilhas"
+    DIR_PLANILHAS: Path = ROOT_DIR / "modulo02_motor_de_busca" / "dados" / "planilhas"
     DIR_LOGS: Path = ROOT_DIR / "logs_do_robo"
     DIR_RELATORIOS: Path = ROOT_DIR / "relatorios"
+    DIR_CATEGORIAS: Path = ROOT_DIR / "dados" / "categorias"
     
     # ========== OUTROS ==========
     DEBUG: bool = os.getenv("DEBUG", "False").lower() == "true"

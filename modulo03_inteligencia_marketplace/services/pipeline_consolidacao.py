@@ -33,21 +33,32 @@ from modulo03_inteligencia_marketplace.core.produto_unificado import ProdutoUnif
 class PipelineConsolidacao:
     """
     Pipeline completo de consolidação de fornecedores
-    
-    Uso:
-        pipeline = PipelineConsolidacao(
-            caminho_categorias_shopee="dados/shopee_categorias_hierarquia_completa.json",
-            caminho_categorias_ml="dados/mercado_livre_categorias_completo.json",
-            caminho_db_vetorial="dados/database_vetorial"
-        )
-        
+
+    Uso recomendado (caminhos padrão do projeto):
+        pipeline = PipelineConsolidacao.criar_com_caminhos_padrao()
         pipeline.processar_fornecedores([
-            ("dados/planilhas/emilar/fornecedor_emilar.csv", "emilar"),
-            ("dados/planilhas/clink/fornecedor_clink.csv", "clink")
+            (ROOT_DIR / "modulo02_motor_de_busca/dados/planilhas/emilar/fornecedor_emilar.csv", "emilar"),
+            (ROOT_DIR / "modulo02_motor_de_busca/dados/planilhas/clink/fornecedor_clink.csv", "clink"),
         ])
-        
-        pipeline.exportar_resultados("dados/produtos_unificados.json")
+        pipeline.exportar_resultados(ROOT_DIR / "dados/produtos_unificados.json")
+
+    Uso manual (caminhos explícitos):
+        pipeline = PipelineConsolidacao(
+            caminho_categorias_shopee=ROOT_DIR / "dados/categorias/shopee_categorias_COMPLETO.json",
+            caminho_categorias_ml=ROOT_DIR / "dados/categorias/ml_categorias_completo.json",
+            caminho_db_vetorial=ROOT_DIR / "dados/database_vetorial",
+        )
     """
+
+    @classmethod
+    def criar_com_caminhos_padrao(cls, usar_clip: bool = False) -> "PipelineConsolidacao":
+        """Cria pipeline usando os caminhos padrão do projeto."""
+        return cls(
+            caminho_categorias_shopee=ROOT_DIR / "dados" / "categorias" / "shopee_categorias_COMPLETO.json",
+            caminho_categorias_ml=ROOT_DIR / "dados" / "categorias" / "ml_categorias_completo.json",
+            caminho_db_vetorial=ROOT_DIR / "dados" / "database_vetorial",
+            usar_clip=usar_clip,
+        )
     
     def __init__(self,
                  caminho_categorias_shopee: Path,

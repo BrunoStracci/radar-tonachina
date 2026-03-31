@@ -3,46 +3,49 @@ Calculadora de Margem
 Calcula margens de lucro considerando todas as taxas dos marketplaces
 """
 
+import sys
+from pathlib import Path
 from typing import Dict, Optional
+
+ROOT_DIR = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT_DIR))
+
+from modulo01_configuracoes.taxas_e_limites_shopee_2026 import regras_shopee
+from modulo01_configuracoes.taxas_e_limites_mercado_livre_2026 import regras_ml
 
 
 class CalculadoraMargem:
     """
-    Calcula margem líquida considerando todas as taxas e impostos
-    
-    Suporta múltiplos marketplaces com estruturas de taxas diferentes.
+    Calcula margem líquida considerando todas as taxas e impostos.
+    Fonte única de verdade: modulo01_configuracoes/taxas_e_limites_*.py
     """
-    
-    # Taxas Shopee (variam por categoria, valores médios)
+
+    # --- Shopee (lido do arquivo oficial) ---
     TAXAS_SHOPEE = {
-        "comissao": 0.14,  # 14% comissão (varia 12-20% por categoria)
-        "taxa_pagamento": 0.02,  # 2% taxa de pagamento
-        "taxa_servico": 0.01,  # 1% taxa de serviço
-        "taxa_fixa": 7.00,  # R$ 7.00 por item vendido (CPF)
-        "taxa_fixa_cnpj": 5.00,  # R$ 5.00 por item vendido (CNPJ)
+        "comissao": regras_shopee.COMISSAO_PADRAO_PCT,           # 14%
+        "comissao_frete_gratis": regras_shopee.COMISSAO_FRETE_GRATIS_PCT,  # 20%
+        "taxa_fixa": regras_shopee.TAXA_FIXA_CPF,                # R$ 7,00
+        "taxa_fixa_cnpj": regras_shopee.TAXA_FIXA_CNPJ,          # R$ 5,00
     }
-    
-    # Limite de proteção para produtos baratos (taxa fixa máx = 50% do preço)
-    REGRA_PROTECAO_TAXA_FIXA = 0.50  # 50% do valor do produto
-    
-    # Taxas Mercado Livre (variam por categoria e reputação)
+
+    REGRA_PROTECAO_TAXA_FIXA = regras_shopee.TAXA_FIXA_LIMITE_PROTECAO_PCT  # 50%
+
+    # --- Mercado Livre (lido do arquivo oficial) ---
     TAXAS_MERCADO_LIVRE = {
-        "comissao_classico": 0.16,  # 16% para vendedores clássicos
-        "comissao_premium": 0.13,  # 13% para vendedores premium
-        "mercado_pago": 0.0499,  # 4.99% Mercado Pago
+        "comissao_classico": regras_ml.COMISSAO_CLASSICO_PCT,    # 17%
+        "comissao_premium": regras_ml.COMISSAO_PREMIUM_PCT,      # 18%
     }
-    
-    # Impostos (Simples Nacional - faixa média)
+
+    # --- Impostos e custos operacionais ---
     IMPOSTOS = {
-        "simples_nacional": 0.05,  # 5% (varia de 4% a 11.2% conforme faturamento)
-        "icms_st": 0.0,  # Substituição tributária (quando aplicável)
+        "simples_nacional": regras_shopee.IMPOSTO_SIMPLES_PCT,   # 5%
+        "icms_st": 0.0,
     }
-    
-    # Custos operacionais estimados
+
     CUSTOS_OPERACIONAIS = {
-        "embalagem": 0.50,  # R$ 0.50 por unidade (embalagem otimizada)
-        "frete_fornecedor": 0.0,  # Geralmente grátis acima de valor mínimo
-        "armazenagem_mensal": 0.0,  # Se usar fulfillment
+        "embalagem": regras_shopee.CUSTO_EMBALAGEM_CASA,  # R$ 0,50
+        "frete_fornecedor": 0.0,
+        "armazenagem_mensal": 0.0,
     }
     
     def __init__(self, marketplace: str = "shopee", tipo_vendedor: str = "classico"):
@@ -56,26 +59,23 @@ class CalculadoraMargem:
         self.marketplace = marketplace.lower()
         self.tipo_vendedor = tipo_vendedor.lower()
     
-    def obter_taxas_marketplace(self) -> Dict[str, float]:
-        """Retorna taxas PERCENTUAIS do marketplace (não inclui taxa fixa em valor absoluto)"""
+    def obter_taxas_marketplace(self, frete_gratis: bool = False) -> Dict[str, float]:
+        """
+        Retorna taxas PERCENTUAIS do marketplace (não inclui taxa fixa em R$).
+
+        Args:
+            frete_gratis: Se True, usa comissão do Programa Frete Grátis Shopee (20%)
+        """
         if self.marketplace == "shopee":
-            # Retorna apenas taxas percentuais (não taxa_fixa que é valor absoluto)
+            chave_comissao = "comissao_frete_gratis" if frete_gratis else "comissao"
             return {
-                "comissao": self.TAXAS_SHOPEE["comissao"],
-                "taxa_pagamento": self.TAXAS_SHOPEE["taxa_pagamento"],
-                "taxa_servico": self.TAXAS_SHOPEE["taxa_servico"],
+                "comissao": self.TAXAS_SHOPEE[chave_comissao],
             }
         elif self.marketplace == "mercadolivre":
-            if self.tipo_vendedor == "premium":
-                return {
-                    "comissao": self.TAXAS_MERCADO_LIVRE["comissao_premium"],
-                    "mercado_pago": self.TAXAS_MERCADO_LIVRE["mercado_pago"]
-                }
-            else:
-                return {
-                    "comissao": self.TAXAS_MERCADO_LIVRE["comissao_classico"],
-                    "mercado_pago": self.TAXAS_MERCADO_LIVRE["mercado_pago"]
-                }
+            chave = "comissao_premium" if self.tipo_vendedor == "premium" else "comissao_classico"
+            return {
+                "comissao": self.TAXAS_MERCADO_LIVRE[chave],
+            }
         else:
             return {}
     
@@ -307,40 +307,26 @@ class CalculadoraMargem:
             Dicionário com breakdown completo de custos e margens
         """
         taxas_mp = self.obter_taxas_marketplace()
-        taxas_percentuais = self.calcular_taxas_totais()
-        
-        # Taxas percentuais
-        valor_comissao = preco_venda * taxas_mp.get("comissao", 0.14)
-        valor_taxa_pagamento = preco_venda * taxas_mp.get("taxa_pagamento", 0.02)
-        valor_taxa_servico = preco_venda * taxas_mp.get("taxa_servico", 0.01)
+        valor_comissao = preco_venda * taxas_mp.get("comissao", 0.0)
         valor_impostos = preco_venda * sum(self.IMPOSTOS.values())
-        
-        # Taxa fixa (com regra de proteção)
         valor_taxa_fixa = self.calcular_taxa_fixa(preco_venda, cnpj)
-        
-        # Custos operacionais
         custo_embalagem = self.CUSTOS_OPERACIONAIS.get("embalagem", 0.50)
-        
-        # Totais
-        valor_taxas_mp = valor_comissao + valor_taxa_pagamento + valor_taxa_servico
-        custos_totais = valor_taxas_mp + valor_impostos + valor_taxa_fixa + custo_embalagem
-        
+
+        custos_totais = valor_comissao + valor_impostos + valor_taxa_fixa + custo_embalagem
         receita_liquida = preco_venda - custos_totais
         lucro_liquido = receita_liquida - custo
-        
+
         margem_bruta = self.calcular_margem_bruta(custo, preco_venda)
         margem_liquida = self.calcular_margem_liquida(custo, preco_venda, cnpj=cnpj)
-        
+
         return {
             "preco_venda": preco_venda,
             "custo_produto": custo,
             "comissao": valor_comissao,
-            "taxa_pagamento": valor_taxa_pagamento,
-            "taxa_servico": valor_taxa_servico,
             "taxa_fixa": valor_taxa_fixa,
             "impostos": valor_impostos,
             "embalagem": custo_embalagem,
-            "taxas_marketplace": valor_taxas_mp,
+            "taxas_marketplace": valor_comissao,
             "custos_totais": custos_totais,
             "receita_liquida": receita_liquida,
             "lucro_liquido": lucro_liquido,

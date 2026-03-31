@@ -28,8 +28,8 @@ class Senhas:
     KWAI_ACCESS_TOKEN = os.getenv("KWAI_ACCESS_TOKEN")
     
     # --- ZEIN IMPORT ---
-    ZEIN_USER = "tonachina.marketplaces@gmail.com"
-    ZEIN_PASS = "Restrito#66"
+    ZEIN_USER = os.getenv("ZEIN_USER")
+    ZEIN_PASS = os.getenv("ZEIN_PASS")
 
     # --- TINY ERP ---
     TINY_API_TOKEN = os.getenv("TINY_API_TOKEN")

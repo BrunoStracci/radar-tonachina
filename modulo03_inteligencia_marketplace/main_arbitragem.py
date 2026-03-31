@@ -301,20 +301,17 @@ Exemplos de uso:
             cnpj=True
         )
         
-        # Cria produto marketplace simulado
+        # Cria produto marketplace (preço estimado, sem dados reais de mercado)
         produto_mp = ProdutoMarketplace(
             item_id="SIM_" + prod_fornecedor.codigo,
             titulo=prod_fornecedor.titulo,
             preco_venda=preco_venda_sugerido,
             vendas_totais=0,
-            estoque_disponivel=100,
+            estoque_disponivel=0,
             marketplace="shopee"
         )
-        
-        # Calcula IT (simulado - baseado no preço, produtos mais baratos vendem mais)
-        it_estimado = max(0.5, 5.0 - (prod_fornecedor.preco_custo / 20))
-        
-        # Cria oportunidade
+
+        # Cria oportunidade — score e IT são 0.0 no modo simulação (sem dados reais)
         oportunidade = Oportunidade(
             produto_fornecedor=prod_fornecedor,
             produto_marketplace=produto_mp,
@@ -323,9 +320,9 @@ Exemplos de uso:
                 preco_venda_sugerido
             ),
             margem_liquida=margem_liquida,
-            score_confianca=100.0,
+            score_confianca=0.0,   # 0 = sem match real com marketplace
             classificacao="Oportunidade",
-            indice_tracao=it_estimado,
+            indice_tracao=0.0,     # 0 = sem dados de vendas reais
             preco_sugerido=preco_venda_sugerido,
             roi_estimado=margem_liquida * 100
         )
@@ -409,20 +406,18 @@ Exemplos de uso:
     with open(output_path, 'w', newline='', encoding='utf-8-sig') as f:
         writer = csv.writer(f)
         
-        # Cabeçalho expandido com breakdown de custos
+        # Cabeçalho — coluna MODO indica SIMULACAO ou REAL
         writer.writerow([
+            "MODO",
             "Código",
             "Título",
             "Fornecedor",
             "Custo Produto (R$)",
             "Preço Venda (R$)",
-            "Comissão MP (14%)",
-            "Taxa Pagamento (2%)",
-            "Taxa Serviço (1%)",
+            f"Comissão MP ({int(calculadora.TAXAS_SHOPEE.get('comissao', 0.14)*100)}%)",
             "Imposto (5%)",
             "Taxa Fixa (R$)",
             "Embalagem (R$)",
-            "Frete Estimado (R$)",
             "Custos Totais (R$)",
             "Receita Líquida (R$)",
             "Lucro Líquido (R$)",
@@ -431,34 +426,37 @@ Exemplos de uso:
             "Taxa Total (%)",
             "Classificação",
             "Score Confiança",
+            "IT (vendas/dia)",
             "ROI (%)",
             "Investimento Mínimo (R$)",
             "Viável",
             "Observações"
         ])
-        
+
+        modo_label = "SIMULACAO" if modo_simulacao else "REAL"
+
         # Dados com breakdown completo
         for op in oportunidades:
-            # Gera relatório detalhado de margem (usando CNPJ como padrão)
             relatorio_margem = calculadora.gerar_relatorio_margem(
                 op.produto_fornecedor.preco_custo,
                 op.preco_sugerido,
                 cnpj=True
             )
-            
+
+            score_label = "N/A" if modo_simulacao else f"{op.score_confianca:.0f}"
+            it_label = "N/A" if modo_simulacao else f"{op.indice_tracao:.1f}"
+
             writer.writerow([
+                modo_label,
                 op.produto_fornecedor.codigo,
                 op.produto_fornecedor.titulo,
                 op.produto_fornecedor.fornecedor,
                 f"{op.produto_fornecedor.preco_custo:.2f}",
                 f"{op.preco_sugerido:.2f}",
                 f"{relatorio_margem['comissao']:.2f}",
-                f"{relatorio_margem['taxa_pagamento']:.2f}",
-                f"{relatorio_margem['taxa_servico']:.2f}",
                 f"{relatorio_margem['impostos']:.2f}",
                 f"{relatorio_margem['taxa_fixa']:.2f}",
                 f"{relatorio_margem['embalagem']:.2f}",
-                "0.00",  # Frete
                 f"{relatorio_margem['custos_totais']:.2f}",
                 f"{relatorio_margem['receita_liquida']:.2f}",
                 f"{relatorio_margem['lucro_liquido']:.2f}",
@@ -466,7 +464,8 @@ Exemplos de uso:
                 f"{op.margem_liquida * 100:.1f}",
                 f"{relatorio_margem['taxa_total_percentual']:.1f}",
                 op.classificacao,
-                f"{op.score_confianca:.0f}",
+                score_label,
+                it_label,
                 f"{op.roi_estimado:.1f}",
                 f"{op.calcular_investimento_necessario():.2f}",
                 "Sim" if relatorio_margem['viavel'] else "Não",

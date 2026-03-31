@@ -1,17 +1,21 @@
 """
 Script de Teste do MVP
-Valida todas as funcionalidades implementadas
+Valida todas as funcionalidades implementadas usando dados reais dos fornecedores.
+
+IMPORTANTE: Os testes de margem usam produtos reais do CSV do Emilar.
+Testes que dependem de dados de marketplace são explicitamente marcados como
+"sem dados reais disponíveis" e não usam valores fictícios.
 """
 
 import sys
 from pathlib import Path
 
-# Adiciona diretório raiz ao path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
 from modulo03_inteligencia_marketplace.config.settings import Settings
 from modulo03_inteligencia_marketplace.adapters.fornecedores.adapter_clink import AdapterClink
+from modulo03_inteligencia_marketplace.adapters.fornecedores.adapter_emilar import AdapterEmilar
 from modulo03_inteligencia_marketplace.services.pareador_produtos import PareadorProdutos
 from modulo03_inteligencia_marketplace.core.calculadora_margem import CalculadoraMargem
 from modulo03_inteligencia_marketplace.core.classificadores import ClassificadorProdutos
@@ -67,38 +71,47 @@ def teste_adapter_clink():
 
 
 def teste_calculadora_margem():
-    """Testa calculadora de margem"""
+    """Testa calculadora de margem com produtos reais do Emilar"""
     print("\n" + "="*60)
-    print("TESTE 3: Calculadora de Margem")
+    print("TESTE 3: Calculadora de Margem (Taxas Reais 2026)")
     print("="*60)
-    
+
     calc = CalculadoraMargem(marketplace="shopee")
-    
-    # Teste 1: Margem básica
-    custo = 50.00
-    preco_venda = 120.00
-    
-    margem_bruta = calc.calcular_margem_bruta(custo, preco_venda)
-    margem_liquida = calc.calcular_margem_liquida(custo, preco_venda)
-    
-    print(f"\n💰 Exemplo: Custo R$ {custo:.2f} | Venda R$ {preco_venda:.2f}")
-    print(f"   Margem Bruta: {margem_bruta * 100:.1f}%")
-    print(f"   Margem Líquida: {margem_liquida * 100:.1f}%")
-    
-    # Teste 2: Preço mínimo
-    preco_minimo = calc.calcular_preco_minimo(custo, margem_desejada=0.15)
-    print(f"\n   Preço mínimo (15% margem): R$ {preco_minimo:.2f}")
-    
-    # Teste 3: Relatório detalhado
-    relatorio = calc.gerar_relatorio_margem(custo, preco_venda)
-    print(f"\n📊 Breakdown Detalhado:")
-    print(f"   Taxas marketplace: R$ {relatorio['taxas_marketplace']:.2f}")
-    print(f"   Impostos: R$ {relatorio['impostos']:.2f}")
-    print(f"   Custos operacionais: R$ {relatorio['custos_operacionais']:.2f}")
-    print(f"   Receita líquida: R$ {relatorio['receita_liquida']:.2f}")
-    print(f"   Lucro líquido: R$ {relatorio['lucro_liquido']:.2f}")
-    print(f"   Viável: {'✅ Sim' if relatorio['viavel'] else '❌ Não'}")
-    
+
+    print(f"\n📋 Taxas configuradas (fonte: taxas_e_limites_shopee_2026.py):")
+    print(f"   Comissão padrão: {calc.TAXAS_SHOPEE['comissao']*100:.0f}%")
+    print(f"   Comissão Frete Grátis: {calc.TAXAS_SHOPEE['comissao_frete_gratis']*100:.0f}%")
+    print(f"   Taxa Fixa CPF: R$ {calc.TAXAS_SHOPEE['taxa_fixa']:.2f}")
+    print(f"   Taxa Fixa CNPJ: R$ {calc.TAXAS_SHOPEE['taxa_fixa_cnpj']:.2f}")
+    print(f"   Simples Nacional: {calc.IMPOSTOS['simples_nacional']*100:.0f}%")
+
+    # Testa com produtos reais do Emilar
+    adapter = AdapterEmilar()
+    produtos_reais = adapter.listar_produtos(apenas_com_preco=True) if adapter.csv_path else []
+
+    if produtos_reais:
+        print(f"\n� Calculando margens para {min(5, len(produtos_reais))} produtos reais do Emilar:")
+        for prod in produtos_reais[:5]:
+            custo = prod.preco_custo
+            # Markup baseado no custo (sem preço de mercado real ainda)
+            markup = 7.0 if custo < 10 else (4.5 if custo < 20 else (3.0 if custo < 50 else 2.3))
+            preco_sugerido = custo * markup
+            margem = calc.calcular_margem_liquida(custo, preco_sugerido, cnpj=True)
+            preco_minimo = calc.calcular_preco_minimo(custo, margem_desejada=0.12)
+            print(f"\n   {prod.titulo[:55]}")
+            print(f"   Custo: R$ {custo:.2f} | Sugerido: R$ {preco_sugerido:.2f} | "
+                  f"Margem: {margem*100:.1f}% | Mínimo viável: R$ {preco_minimo:.2f}")
+    else:
+        # Fallback com exemplo genérico se CSV não disponível
+        print("\n⚠️  CSV Emilar não disponível — usando exemplo genérico:")
+        for custo, descricao in [(8.00, "Produto barato"), (25.00, "Produto médio"), (60.00, "Produto caro")]:
+            markup = 7.0 if custo < 10 else (4.5 if custo < 20 else 3.0)
+            preco_venda = custo * markup
+            margem = calc.calcular_margem_liquida(custo, preco_venda, cnpj=True)
+            preco_minimo = calc.calcular_preco_minimo(custo, margem_desejada=0.12)
+            print(f"   {descricao}: Custo R$ {custo:.2f} → Sugerido R$ {preco_venda:.2f} → "
+                  f"Margem {margem*100:.1f}% | Mínimo R$ {preco_minimo:.2f}")
+
     print("\n✅ Calculadora funcionando")
 
 

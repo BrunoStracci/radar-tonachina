@@ -106,6 +106,13 @@ class AdapterEmilar:
                 except:
                     peso = None
             
+            # Tenta ler estoque do CSV, senão deixa 0 (desconhecido)
+            estoque_str = linha.get("estoque", linha.get("quantidade", "")).strip()
+            try:
+                estoque = int(float(estoque_str)) if estoque_str else 0
+            except (ValueError, TypeError):
+                estoque = 0
+
             return ProdutoFornecedor(
                 codigo=codigo,
                 titulo=titulo,
@@ -121,7 +128,7 @@ class AdapterEmilar:
                 descricao=linha.get("descricao", "").strip() or None,
                 categoria=linha.get("categoria", "").strip() or None,
                 fornecedor="Emilar",
-                estoque_disponivel=999,
+                estoque_disponivel=estoque,
                 quantidade_minima=1,
                 data_atualizacao=None
             )

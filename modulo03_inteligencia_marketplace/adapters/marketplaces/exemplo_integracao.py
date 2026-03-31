@@ -4,11 +4,13 @@ Demonstra fluxo completo: autorização → busca de produtos → análise
 """
 
 import sys
-sys.path.insert(0, r'c:\Users\zoe\OneDrive\Área de Trabalho\TONACHINA\DESENVOLVIMENTO APP - TONACHINA\modulo03_inteligencia_marketplace')
+from pathlib import Path
+ROOT_DIR = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT_DIR))
 
-from adapters.marketplaces.shopee_auth import ShopeeAuth, TokenManager
-from adapters.marketplaces.shopee_client import ShopeeAPIClient
-from adapters.marketplaces.shopee_config import ShopeeConfig
+from modulo03_inteligencia_marketplace.adapters.marketplaces.shopee_auth import ShopeeAuth, TokenManager
+from modulo03_inteligencia_marketplace.adapters.marketplaces.shopee_client import ShopeeAPIClient
+from modulo03_inteligencia_marketplace.adapters.marketplaces.shopee_config import ShopeeConfig
 
 
 def exemplo_fluxo_completo():

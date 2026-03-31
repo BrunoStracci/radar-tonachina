@@ -19,21 +19,23 @@ class ShopeeAuth:
         self.redirect_url = redirect_url
         self.base_url = base_url.rstrip('/')
     
-    def _generate_sign(self, api_path: str, timestamp: int, body: Optional[Dict] = None) -> str:
-        """Gera assinatura HMAC-SHA256 para autenticação"""
-        # Para endpoints sem body: sign = SHA256(partner_id + api_path + timestamp + partner_key)
-        # Para endpoints com body: sign = SHA256(partner_id + api_path + timestamp + body + partner_key)
-        
-        sign_base = f"{self.partner_id}{api_path}{timestamp}"
-        
-        if body:
-            # Ordena keys do body para consistência
-            body_str = ''.join(f"{k}{v}" for k, v in sorted(body.items()))
-            sign_base += body_str
-        
-        sign_base += self.partner_key.decode('utf-8')
-        
-        return hashlib.sha256(sign_base.encode('utf-8')).hexdigest()
+    def _generate_sign(self, api_path: str, timestamp: int,
+                       access_token: str = "", shop_id: int = 0) -> str:
+        """
+        Gera assinatura HMAC-SHA256 conforme Shopee Open Platform v2.
+
+        Formato correto (API v2):
+          HMAC-SHA256(partner_id + path + timestamp + access_token + shop_id, partner_key)
+
+        Para endpoints de autenticação (token/refresh) access_token e shop_id
+        ficam em branco — a Shopee os ignora nesses casos.
+        """
+        base_string = f"{self.partner_id}{api_path}{timestamp}{access_token}{shop_id}"
+        return hmac.new(
+            self.partner_key,
+            base_string.encode('utf-8'),
+            hashlib.sha256
+        ).hexdigest()
     
     def generate_auth_url(self) -> str:
         """Gera URL para autorização da loja"""
@@ -47,9 +49,8 @@ class ShopeeAuth:
             'redirect': self.redirect_url,
         }
         
-        # Gera sign para auth URL (formato específico da Shopee)
-        sign_base = f"{self.partner_id}{api_path}{timestamp}"
-        sign = hashlib.sha256((sign_base + self.partner_key.decode()).encode()).hexdigest()
+        # Auth URL usa apenas partner_id + path + timestamp (sem access_token/shop_id)
+        sign = self._generate_sign(api_path, timestamp)
         params['sign'] = sign
         
         # Constrói URL completa
@@ -76,7 +77,7 @@ class ShopeeAuth:
             'partner_id': self.partner_id,
         }
         
-        sign = self._generate_sign(api_path, timestamp, body)
+        sign = self._generate_sign(api_path, timestamp)
         
         url = f"{self.base_url}{api_path}"
         headers = {
@@ -125,7 +126,7 @@ class ShopeeAuth:
             'partner_id': self.partner_id,
         }
         
-        sign = self._generate_sign(api_path, timestamp, body)
+        sign = self._generate_sign(api_path, timestamp)
         
         url = f"{self.base_url}{api_path}"
         headers = {
