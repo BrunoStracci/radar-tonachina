@@ -746,15 +746,34 @@ class ColetorUtimix:
                             const td = tr.querySelector('td');
                             if (th && td) result[th.innerText.trim()] = td.innerText.trim();
                         });
-                        // Seção de Especificações Técnicas (lista/parágrafo personalizado)
-                        const specs = document.querySelector(
-                            '.especificacoes, .specs, [class*="especificac"], #especificacoes, #tab-description'
-                        );
-                        if (specs) result['__specs_bloco__'] = specs.innerText;
-                        // Descrição curta WooCommerce
+                        // Tabela de precos/quantidade (ex: "Quantidade | Preco Unidade")
+                        document.querySelectorAll('table').forEach(tbl => {
+                            const headers = Array.from(tbl.querySelectorAll('th')).map(h => h.innerText.trim().toLowerCase());
+                            const hasQtd = headers.some(h => h.includes('quantidade') || h.includes('qtd'));
+                            const hasPreco = headers.some(h => h.includes('pre') || h.includes('price'));
+                            if (hasQtd && hasPreco) {
+                                const rows = tbl.querySelectorAll('tbody tr, tr');
+                                const dataRows = Array.from(rows).filter(r => r.querySelectorAll('td').length >= 2);
+                                if (dataRows.length > 0) {
+                                    const firstRow = dataRows[0];
+                                    const cells = firstRow.querySelectorAll('td');
+                                    result['__qtd_min__'] = cells[0].innerText.trim();
+                                    result['__preco_tabela__'] = cells[1].innerText.trim();
+                                    // Salva tabela completa
+                                    result['__tabela_precos__'] = Array.from(dataRows).map(r => {
+                                        const cs = r.querySelectorAll('td');
+                                        return cs[0].innerText.trim() + ' | ' + cs[1].innerText.trim();
+                                    }).join('; ');
+                                }
+                            }
+                        });
+                        // Aba de descricao completa
+                        const descTab = document.querySelector('#tab-description, .woocommerce-Tabs-panel--description');
+                        if (descTab) result['__descricao_aba__'] = descTab.innerText;
+                        // Descricao curta WooCommerce
                         const shortDesc = document.querySelector('.woocommerce-product-details__short-description');
                         if (shortDesc) result['__descricao_curta__'] = shortDesc.innerText;
-                        // Abas de informações adicionais
+                        // Abas de informacoes adicionais
                         const addInfo = document.querySelector('#tab-additional_information, .woocommerce-Tabs-panel--additional_information');
                         if (addInfo) result['__info_adicional__'] = addInfo.innerText;
                         return result;
@@ -811,24 +830,22 @@ class ColetorUtimix:
     def _aplicar_atributos_woo(self, produto: ProdutoUtimix, atribs: dict):
         """Aplica atributos extraídos da tabela WooCommerce ao produto."""
         mapa = {
-            # Chave WooCommerce -> campo do dataclass
             "peso": "peso", "peso do produto": "peso", "weight": "peso",
             "comprimento": "comprimento", "length": "comprimento",
             "largura": "largura", "width": "largura",
             "altura": "altura", "height": "altura",
-            "dimensoes": "dimensoes", "dimensões": "dimensoes",
+            "dimens\u00f5es": "dimensoes", "dimensoes": "dimensoes", "dimensions": "dimensoes",
             "inmetro": "inmetro", "certificado inmetro": "inmetro",
             "embalagem": "embalagem", "tipo de embalagem": "embalagem",
-            "composicao": "composicao", "composição": "composicao", "material": "composicao",
+            "composi\u00e7\u00e3o": "composicao", "composicao": "composicao", "material": "composicao",
             "tamanho": "tamanho", "size": "tamanho",
             "cor": "cor", "color": "cor",
             "ean": "codigo_barras", "codigo de barras": "codigo_barras", "gtin": "codigo_barras",
             "ncm": "ncm",
             "ipi": "ipi",
             "quantidade": "quantidade", "quantidade por caixa": "quantidade",
-            "caixa com": "quantidade", "qtd por caixa": "quantidade",
             "unidades por caixa": "quantidade",
-            "referencia": "referencia", "referência": "referencia", "sku": "codigo",
+            "refer\u00eancia": "referencia", "referencia": "referencia", "sku": "codigo",
         }
 
         for chave_raw, valor in atribs.items():
@@ -837,10 +854,42 @@ class ColetorUtimix:
             chave = chave_raw.lower().strip()
             campo = mapa.get(chave)
             if campo and not getattr(produto, campo):
-                setattr(produto, campo, valor.strip()[:150])
+                setattr(produto, campo, valor.strip().replace("\u00d7", "x")[:150])
+
+        # --- Tabela de preços: extrai qtd mínima e preço ---
+        qtd_min_raw = atribs.get("__qtd_min__", "")
+        if qtd_min_raw and not produto.quantidade:
+            # "10 - 59" -> "10", "144+" -> "144"
+            m = re.match(r"(\d+)", qtd_min_raw.strip())
+            if m:
+                produto.quantidade = m.group(1)
+        preco_tab = atribs.get("__preco_tabela__", "")
+        if preco_tab and not produto.preco:
+            m = re.search(r"R?\$?\s*([\d,\.]+)", preco_tab)
+            if m:
+                produto.preco = f"R$ {m.group(1).replace('.', ',')}"
+
+        # --- Desmembra Dimensões em campos individuais ---
+        dim_val = atribs.get("Dimens\u00f5es") or atribs.get("Dimensoes") or atribs.get("Dimensions") or ""
+        dim_val = dim_val.replace("\u00d7", "x")
+        if dim_val:
+            if not produto.dimensoes:
+                produto.dimensoes = dim_val
+            # Tenta C x L x A (3 valores)
+            m3 = re.match(r"([\d,\.]+)\s*(?:cm|mm|m)?\s*x\s*([\d,\.]+)\s*(?:cm|mm|m)?\s*x\s*([\d,\.]+)\s*(cm|mm|m)", dim_val, re.IGNORECASE)
+            if m3:
+                if not produto.comprimento: produto.comprimento = f"{m3.group(1)} {m3.group(4)}"
+                if not produto.largura:     produto.largura     = f"{m3.group(2)} {m3.group(4)}"
+                if not produto.altura:      produto.altura      = f"{m3.group(3)} {m3.group(4)}"
+            else:
+                # C x L (2 valores)
+                m2 = re.match(r"([\d,\.]+)\s*(?:cm|mm|m)?\s*x\s*([\d,\.]+)\s*(cm|mm|m)", dim_val, re.IGNORECASE)
+                if m2:
+                    if not produto.comprimento: produto.comprimento = f"{m2.group(1)} {m2.group(3)}"
+                    if not produto.largura:     produto.largura     = f"{m2.group(2)} {m2.group(3)}"
 
         # Processa blocos de texto das abas
-        for chave_bloco in ["__specs_bloco__", "__descricao_curta__", "__info_adicional__"]:
+        for chave_bloco in ["__descricao_aba__", "__descricao_curta__", "__info_adicional__"]:
             bloco = atribs.get(chave_bloco, "")
             if bloco:
                 self._extrair_atributos(produto, bloco)
