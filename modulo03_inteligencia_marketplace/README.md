@@ -1,5 +1,7 @@
 # 🎯 Sistema de Arbitragem Tática Multimodal
 
+[![Module 3 CI/CD](https://github.com/brunostacci/radar-tonachina/actions/workflows/module03-ci-cd.yml/badge.svg)](https://github.com/brunostacci/radar-tonachina/actions/workflows/module03-ci-cd.yml)
+
 Sistema profissional de inteligência de mercado para identificar oportunidades de arbitragem entre fornecedores e marketplaces.
 
 ## 📋 Funcionalidades

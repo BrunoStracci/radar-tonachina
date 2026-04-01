@@ -1,0 +1,13 @@
+VALIDAÇÃO OPERACIONAL - MOTOR HÍBRIDO
+======================================================================
+Data: 2026-03-31T22:01:51.458998
+Total matches: 30
+Matches confiáveis: 20
+Média scores: 89.0
+
+Amostra de resultados:
+  - Organizador de Gavetas Plastico 3 Divisoes Branco: 100.0 (confiavel)
+  - Organizador de Gavetas Plastico 3 Divisoes Branco: 98.0 (confiavel)
+  - Organizador de Gavetas Plastico 3 Divisoes Branco: 75.9 (nao-confiavel)
+  - Kit 10 Cabos USB Tipo C 1m Reforcado: 100.0 (confiavel)
+  - Kit 10 Cabos USB Tipo C 1m Reforcado: 100.0 (confiavel)

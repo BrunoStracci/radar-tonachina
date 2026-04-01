@@ -366,31 +366,31 @@ def _camada1_extrator_texto(
 
     return produtos
 
-
-# =============================================================================
 # CAMADA 2 — VISION API (Gemini 1.5 Flash)
 # =============================================================================
 
-_GEMINI_PROMPT = """Voce e um extrator de dados de catalogos de produtos.
-Analise esta pagina do catalogo e retorne um array JSON com todos os produtos encontrados.
+_GEMINI_PROMPT = """Atue como um extrator de dados de e-commerce especializado. Analise esta imagem de catalogo de produtos.
 
-Para cada produto, extraia:
-- titulo: nome/descricao do produto
-- codigo_fabricante: codigo do produto (SKU, referencia, MPN)
+Tarefa: Extraia TODOS os produtos visiveis na imagem, independentemente do layout, formato ou posicao.
+
+Para cada produto encontrado, retorne um objeto JSON com:
+- titulo: nome completo do produto (obrigatorio)
+- codigo_fabricante: codigo/sku do produto (ex: ST-123, BMX-456)
 - ean: codigo EAN/GTIN de 13 digitos (ou vazio se nao visivel)
-- preco_unitario: preco unitario em reais (numero, 0 se nao visivel)
-- preco_caixa: preco por caixa/embalagem (numero, 0 se nao visivel)
+- preco_unitario: preco unitario em reais (apenas numeros, 0 se nao visivel)
+- preco_caixa: preco por caixa/embalagem (apenas numeros, 0 se nao visivel)
 - qtd_minima: quantidade minima de compra (inteiro, 1 se nao especificado)
 - confianca: sua confianca na extracao (0.0 a 1.0)
 
-Regras:
-- Retorne APENAS um array JSON valido, sem texto antes ou depois
-- Use formato: [{"titulo": "...", "codigo_fabricante": "...", ...}]
-- Se a pagina for capa, indice ou nao contiver produtos, retorne: []
-- Extraia TODOS os produtos visiveis na pagina
+Regras obrigatorias:
+1. Retorne APENAS um array JSON valido, SEM NENHUM TEXTO antes ou depois
+2. Formato: [{"titulo": "...", "codigo_fabricante": "...", ...}]
+3. Se nao houver produtos, retorne: []
+4. Extraia TODOS os produtos visiveis, nao importa o layout
+5. NAO inclua explicacoes, markdown, ou texto educado - apenas o JSON puro
 
-Exemplo de resposta:
-[{"titulo": "Produto A", "codigo_fabricante": "BM-123", "ean": "", "preco_unitario": 10.5, "preco_caixa": 0, "qtd_minima": 1, "confianca": 0.9}]"""
+Exemplo valido:
+[{"titulo": "Produto A", "codigo_fabricante": "ST-123", "ean": "", "preco_unitario": 10.5, "preco_caixa": 0, "qtd_minima": 1, "confianca": 0.9}]"""
 
 
 def _pagina_para_imagem(doc, num_pagina: int, dpi: int) -> Optional[bytes]:
@@ -506,31 +506,47 @@ def _camada2_vision_api(
             ),
         )
         raw = response.text.strip()
-        # Limpa markdown code blocks se presente
+        
+        # === LIMPEZA ROBUSTA DO JSON ===
+        # Remove blocos markdown de código
         if raw.startswith("```json"):
             raw = raw[7:]
-        if raw.startswith("```"):
+        elif raw.startswith("```"):
             raw = raw[3:]
         if raw.endswith("```"):
             raw = raw[:-3]
+        raw = raw.strip()
+        
+        # Remove texto antes do primeiro '['
+        idx_start = raw.find('[')
+        if idx_start != -1:
+            raw = raw[idx_start:]
+        
+        # Remove texto depois do último ']'
+        idx_end = raw.rfind(']')
+        if idx_end != -1:
+            raw = raw[:idx_end + 1]
+        
         raw = raw.strip()
         
         dados = []
         try:
             dados = json.loads(raw) if raw else []
         except json.JSONDecodeError as e:
-            # Tenta extrair array JSON do texto
+            # Última tentativa: extrair array com regex
             match = re.search(r'\[.*\]', raw, re.DOTALL)
             if match:
                 try:
                     dados = json.loads(match.group(0))
                 except json.JSONDecodeError:
                     pass
+            
             if not dados:
-                log.warning(f"[Camada2] JSON invalido p.{num_pagina}: {str(e)[:100]}")
-                log.debug(f"[Camada2] Resposta bruta: {raw[:200]}")
+                log.error(f"[Camada2] JSON invalido p.{num_pagina}")
+                log.error(f"[Camada2] Resposta bruta: {response.text[:500]}")
         
         if not isinstance(dados, list):
+            log.warning(f"[Camada2] Resposta nao eh lista p.{num_pagina}: {type(dados)}")
             dados = []
 
         produtos: List[ProdutoPDF] = []

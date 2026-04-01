@@ -13,37 +13,37 @@ import sys
 
 def test_shopee_connectivity():
     """Testa conectividade com endpoints da Shopee"""
-    
+
     print("=" * 60)
     print("🔍 TESTE DE CONECTIVIDADE - SHOPEE API")
     print("=" * 60)
     print()
-    
+
     endpoints = [
         ("Shopee Open Platform", "https://open.shopee.com"),
         ("Partner API", "https://partner.shopeemobile.com"),
         ("Sandbox Test", "https://account.sandbox.test-stable.shopee.com"),
         ("Shopee Brasil", "https://shopee.com.br"),
-        ("API Partner (BR)", "https://partner.shopeemobile.com/api/v2/shop/get_shop_info")
+        ("API Partner (BR)", "https://partner.shopeemobile.com/api/v2/shop/get_shop_info"),
     ]
-    
+
     results = []
-    
+
     for name, endpoint in endpoints:
         print(f"Testando: {name}")
         print(f"URL: {endpoint}")
-        
+
         try:
             response = requests.get(
-                endpoint, 
+                endpoint,
                 timeout=10,
                 headers={
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-                }
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+                },
             )
-            
+
             status = response.status_code
-            
+
             if status == 200:
                 print(f"✅ Status: {status} - OK")
                 results.append((name, "OK", status))
@@ -56,46 +56,46 @@ def test_shopee_connectivity():
             else:
                 print(f"⚠️  Status: {status}")
                 results.append((name, "OTHER", status))
-                
+
         except requests.exceptions.Timeout:
-            print(f"❌ ERRO: Timeout (> 10s)")
+            print("❌ ERRO: Timeout (> 10s)")
             results.append((name, "TIMEOUT", None))
-            
+
         except requests.exceptions.ConnectionError as e:
             print(f"❌ ERRO: Falha de conexão - {str(e)[:100]}")
             results.append((name, "CONNECTION_ERROR", None))
-            
+
         except Exception as e:
             print(f"❌ ERRO: {type(e).__name__} - {str(e)[:100]}")
             results.append((name, "ERROR", None))
-        
+
         print("-" * 60)
         print()
-    
+
     # Resumo
     print("=" * 60)
     print("📊 RESUMO DOS TESTES")
     print("=" * 60)
     print()
-    
+
     success_count = sum(1 for _, status, _ in results if status == "OK")
     total_count = len(results)
-    
+
     for name, status, code in results:
         emoji = "✅" if status == "OK" else "⚠️" if status in ["FORBIDDEN", "NOT_FOUND"] else "❌"
         code_str = f"({code})" if code else ""
         print(f"{emoji} {name}: {status} {code_str}")
-    
+
     print()
     print(f"Total: {success_count}/{total_count} endpoints acessíveis")
     print()
-    
+
     # Diagnóstico
     print("=" * 60)
     print("🔧 DIAGNÓSTICO")
     print("=" * 60)
     print()
-    
+
     if success_count == 0:
         print("❌ PROBLEMA CRÍTICO: Nenhum endpoint acessível")
         print()
@@ -109,13 +109,13 @@ def test_shopee_connectivity():
         print("  - Verificar firewall/antivírus")
         print("  - Testar em outra rede (4G)")
         print("  - Verificar configurações de proxy")
-        
+
     elif success_count < total_count:
         print("⚠️  PARCIALMENTE ACESSÍVEL")
         print()
         print("Alguns endpoints não estão acessíveis.")
         print("Isso pode ser normal (alguns endpoints requerem autenticação).")
-        
+
     else:
         print("✅ CONECTIVIDADE OK")
         print()
@@ -129,10 +129,10 @@ def test_shopee_connectivity():
         print("  1. Limpar cache e cookies")
         print("  2. Usar modo anônimo")
         print("  3. Testar em outro navegador")
-    
+
     print()
     print("=" * 60)
-    
+
     return results
 
 

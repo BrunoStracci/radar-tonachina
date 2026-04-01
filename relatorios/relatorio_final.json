@@ -1,0 +1,95 @@
+{
+  "data": "2026-03-31T22:51:02.205365",
+  "total_fornecedores": 22,
+  "total_produtos": 10716,
+  "fornecedores": [
+    {
+      "fornecedor": "LELONG_BOMVINK",
+      "produtos": 1642
+    },
+    {
+      "fornecedor": "BMAX",
+      "produtos": 1331
+    },
+    {
+      "fornecedor": "STARTOOLS",
+      "produtos": 957
+    },
+    {
+      "fornecedor": "TOMATE",
+      "produtos": 823
+    },
+    {
+      "fornecedor": "DP_LUATEK",
+      "produtos": 702
+    },
+    {
+      "fornecedor": "LUATEK_CUTELARIA",
+      "produtos": 465
+    },
+    {
+      "fornecedor": "LEHMOX",
+      "produtos": 452
+    },
+    {
+      "fornecedor": "TABELA_FLASH",
+      "produtos": 427
+    },
+    {
+      "fornecedor": "BEG_BAK",
+      "produtos": 417
+    },
+    {
+      "fornecedor": "CATALOGO_ATUALIZADO",
+      "produtos": 412
+    },
+    {
+      "fornecedor": "CATALOGO_ATUALIZADO_11",
+      "produtos": 401
+    },
+    {
+      "fornecedor": "CATALOGO_LINE",
+      "produtos": 397
+    },
+    {
+      "fornecedor": "LUATEK",
+      "produtos": 344
+    },
+    {
+      "fornecedor": "LELONG_ITBLUE",
+      "produtos": 310
+    },
+    {
+      "fornecedor": "MADE_BASIC",
+      "produtos": 308
+    },
+    {
+      "fornecedor": "REDAR",
+      "produtos": 302
+    },
+    {
+      "fornecedor": "CATALOGO_CP25_GPX",
+      "produtos": 194
+    },
+    {
+      "fornecedor": "GPX",
+      "produtos": 193
+    },
+    {
+      "fornecedor": "CATALOGO_CP25",
+      "produtos": 191
+    },
+    {
+      "fornecedor": "DOGGO",
+      "produtos": 187
+    },
+    {
+      "fornecedor": "STARTOOLS_ELETRO",
+      "produtos": 161
+    },
+    {
+      "fornecedor": "CATALOGO_LINE_VD",
+      "produtos": 100
+    }
+  ]
+}

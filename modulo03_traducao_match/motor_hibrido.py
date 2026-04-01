@@ -28,6 +28,9 @@ class MotorHibrido:
         self._clip_disponivel = None
         self._model_lock = threading.Lock()
         self._embedding_cache: Dict[str, np.ndarray] = {}
+        self.ultimo_score_texto: Optional[float] = None
+        self.ultimo_score_visual: Optional[float] = None
+        self.ultimo_veto_tecnico: bool = False
 
     def _normalizar_texto(self, texto: Optional[str]) -> str:
         if not texto:
@@ -210,6 +213,9 @@ class MotorHibrido:
     ) -> float:
         score_texto = self._score_textual(texto_fornecedor, texto_anuncio)
         score_final = score_texto
+        self.ultimo_score_texto = score_texto
+        self.ultimo_score_visual = None
+        self.ultimo_veto_tecnico = False
 
         imagens_validas = bool(img_fornecedor and img_anuncio)
         if imagens_validas:
@@ -224,11 +230,13 @@ class MotorHibrido:
                     )
                 if emb_fornecedor is not None and emb_anuncio is not None:
                     score_imagem = self._score_visual(emb_fornecedor, emb_anuncio)
+                    self.ultimo_score_visual = score_imagem
                     score_final = (score_texto * self.PESO_TEXTO) + (score_imagem * self.PESO_IMAGEM)
             except Exception:
                 score_final = score_texto
 
         if self._verificar_veto_tecnico(texto_fornecedor, texto_anuncio):
+            self.ultimo_veto_tecnico = True
             score_final -= self.PENALIDADE_VETO
 
         score_final = max(0.0, min(100.0, float(score_final)))

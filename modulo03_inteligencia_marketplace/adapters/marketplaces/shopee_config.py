@@ -13,17 +13,17 @@ load_dotenv()
 
 class ShopeeConfig:
     """Configurações centralizadas da API Shopee"""
-    
+
     # Credenciais da API
     PARTNER_ID: Optional[str] = os.getenv("SHOPEE_PARTNER_ID")
     PARTNER_KEY: Optional[str] = os.getenv("SHOPEE_PARTNER_KEY")
     SHOP_ID: Optional[str] = os.getenv("SHOPEE_SHOP_ID")
-    
+
     # URLs da API
     BASE_URL: str = os.getenv("SHOPEE_BASE_URL", "https://partner.shopeemobile.com")
     TEST_URL: str = "https://partner.test-stable.shopeemobile.com"
     REDIRECT_URL: str = os.getenv("SHOPEE_REDIRECT_URL", "https://localhost:8000/callback")
-    
+
     # Endpoints principais
     ENDPOINTS = {
         "auth": "/api/v2/shop/auth_partner",
@@ -36,16 +36,12 @@ class ShopeeConfig:
         "order_list": "/api/v2/order/get_order_list",
         "order_detail": "/api/v2/order/get_order_detail",
     }
-    
+
     @classmethod
     def is_configured(cls) -> bool:
         """Verifica se todas as credenciais necessárias estão configuradas"""
-        return all([
-            cls.PARTNER_ID,
-            cls.PARTNER_KEY,
-            cls.SHOP_ID
-        ])
-    
+        return all([cls.PARTNER_ID, cls.PARTNER_KEY, cls.SHOP_ID])
+
     @classmethod
     def get_missing_credentials(cls) -> list:
         """Retorna lista de credenciais faltantes"""
@@ -57,14 +53,14 @@ class ShopeeConfig:
         if not cls.SHOP_ID:
             missing.append("SHOPEE_SHOP_ID")
         return missing
-    
+
     @classmethod
     def validate(cls) -> bool:
         """Valida configurações e imprime status"""
         print("=" * 60)
         print("CONFIGURAÇÃO API SHOPEE")
         print("=" * 60)
-        
+
         if cls.is_configured():
             print(f"✓ Partner ID: {cls.PARTNER_ID[:10]}...")
             print(f"✓ Shop ID: {cls.SHOP_ID}")
@@ -77,13 +73,13 @@ class ShopeeConfig:
             print(f"✗ Credenciais faltantes: {', '.join(missing)}")
             print("=" * 60)
             return False
-    
+
     @classmethod
     def use_test_environment(cls):
         """Muda para ambiente de testes (sandbox)"""
         cls.BASE_URL = cls.TEST_URL
         print(f"✓ Ambiente alterado para: {cls.BASE_URL}")
-    
+
     @classmethod
     def get_api_url(cls, endpoint_key: str) -> str:
         """Retorna URL completa para um endpoint"""

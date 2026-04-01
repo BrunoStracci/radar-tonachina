@@ -1,0 +1,185 @@
+name: Module 3 CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "modulo03_inteligencia_marketplace/**"
+      - "modulo03_traducao_match/**"
+      - ".github/workflows/module03-ci-cd.yml"
+  pull_request:
+    paths:
+      - "modulo03_inteligencia_marketplace/**"
+      - "modulo03_traducao_match/**"
+      - ".github/workflows/module03-ci-cd.yml"
+  workflow_dispatch:
+    inputs:
+      run_hybrid_validation:
+        description: "Run the operational hybrid validation smoke test"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: module03-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Code quality (ruff/black)
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: modulo03_inteligencia_marketplace
+
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: modulo03_inteligencia_marketplace/requirements.txt
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint with ruff
+        run: python -m ruff check .
+
+      - name: Check formatting with black
+        run: python -m black --check .
+
+  tests:
+    name: Fast tests (pytest)
+    runs-on: ubuntu-latest
+    needs: quality
+
+    defaults:
+      run:
+        working-directory: modulo03_inteligencia_marketplace
+
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: modulo03_inteligencia_marketplace/requirements.txt
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check package compilation
+        run: python -m compileall . ../modulo03_traducao_match
+
+      - name: Run pytest
+        run: pytest -m "not slow" --cov-report=xml
+
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: module03-coverage
+          path: |
+            coverage.xml
+            htmlcov
+          if-no-files-found: ignore
+
+  release:
+    name: Release package
+    runs-on: ubuntu-latest
+    needs:
+      - quality
+      - tests
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+
+    defaults:
+      run:
+        working-directory: modulo03_inteligencia_marketplace
+
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package module for release
+        run: |
+          mkdir -p ../release-artifacts
+          tar -czf ../release-artifacts/module03-inteligencia-marketplace.tar.gz .
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: module03-release-package
+          path: release-artifacts/module03-inteligencia-marketplace.tar.gz
+
+  hybrid-validation:
+    name: Operational hybrid smoke test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.run_hybrid_validation
+
+    defaults:
+      run:
+        working-directory: modulo03_inteligencia_marketplace
+
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: modulo03_inteligencia_marketplace/requirements.txt
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run operational validation
+        run: python validacao_operacional_hibrido.py
